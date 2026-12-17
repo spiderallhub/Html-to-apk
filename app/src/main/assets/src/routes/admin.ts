@@ -835,6 +835,33 @@ adminRouter.patch('/users/:id', async (req: AuthRequest, res) => {
       developerAvatarUrl?: string;
     };
 
+    const [targetUser] = await db
+      .select()
+      .from(users)
+      .where(eq(users.id, targetId))
+      .limit(1);
+
+    if (!targetUser) {
+      res.status(404).json({ error: 'User not found.' });
+      return;
+    }
+
+    const primaryAdminEmail = (process.env['ADMIN_EMAIL'] || 'kishanparihar6266@gmail.com').toLowerCase();
+    const isProtectedAdmin =
+      targetId === req.dbUser!.id ||
+      targetUser.email.toLowerCase() === primaryAdminEmail;
+
+    if (isProtectedAdmin) {
+      if (isBlocked === true) {
+        res.status(400).json({ error: 'You cannot block your own or primary administrator account.' });
+        return;
+      }
+      if (typeof role === 'string' && role !== 'admin') {
+        res.status(400).json({ error: 'Primary administrator role cannot be removed.' });
+        return;
+      }
+    }
+
     const patch: Partial<typeof users.$inferInsert> = { updatedAt: new Date() };
     if (typeof isBlocked === 'boolean') patch.isBlocked = isBlocked;
     if (typeof role === 'string' && ['user', 'developer', 'admin'].includes(role)) {

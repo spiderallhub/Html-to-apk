@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.cloudapk.spiderstore"
+    namespace = "com.cloudapk.spiderstoreapkhub"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.cloudapk.spiderstore"
+        applicationId = "com.cloudapk.spiderstoreapkhub"
         minSdk = 24
         targetSdk = 35
         versionCode = 1
@@ -40,4 +40,5 @@ dependencies {
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("androidx.activity:activity-ktx:1.9.2")
     implementation("androidx.webkit:webkit:1.11.0")
+    implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
 }

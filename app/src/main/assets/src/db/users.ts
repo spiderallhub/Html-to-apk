@@ -31,6 +31,7 @@ export async function getOrCreateUser(params: {
         uid: params.uid,
         email: params.email,
         role: resolvedRole,
+        ...(isInitialAdmin ? { isBlocked: false } : {}),
         emailVerified: params.emailVerified ?? false,
       })
       .onConflictDoUpdate({
@@ -38,7 +39,7 @@ export async function getOrCreateUser(params: {
         set: {
           email: params.email,
           emailVerified: params.emailVerified ?? false,
-          ...(isInitialAdmin ? { role: 'admin' } : {}),
+          ...(isInitialAdmin ? { role: 'admin', isBlocked: false } : {}),
           updatedAt: new Date(),
         },
       })

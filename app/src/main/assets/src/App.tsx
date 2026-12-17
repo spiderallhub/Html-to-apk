@@ -35,6 +35,7 @@ export default function App() {
   );
   const [theme, setTheme] = useState<'dark' | 'light'>(getInitialTheme);
   const [session, setSession] = useState<UserSessionData | null>(null);
+  const [sessionError, setSessionError] = useState<string | null>(null);
   const [compareSlugs, setCompareSlugs] = useState<string[]>([]);
 
   useEffect(() => {
@@ -58,6 +59,7 @@ export default function App() {
   const refreshSession = useCallback(async () => {
     if (!auth.currentUser) {
       setSession(null);
+      setSessionError(null);
       return;
     }
     try {
@@ -65,12 +67,18 @@ export default function App() {
       if (res.ok) {
         const data = (await res.json()) as UserSessionData;
         setSession(data);
+        setSessionError(null);
         if (data.profile?.themePreference === 'light' || data.profile?.themePreference === 'dark') {
           setTheme(data.profile.themePreference);
         }
+      } else {
+        const errBody = await res.json().catch(() => ({ error: 'Unable to sign in.' })) as { error?: string };
+        setSession(null);
+        setSessionError(errBody.error || `Sign-in rejected (HTTP ${res.status}).`);
       }
-    } catch {
+    } catch (err) {
       setSession(null);
+      setSessionError(err instanceof Error ? err.message : 'Unable to verify session.');
     }
   }, []);
 
@@ -80,6 +88,7 @@ export default function App() {
         refreshSession();
       } else {
         setSession(null);
+        setSessionError(null);
       }
     });
     return () => unsub();
@@ -160,6 +169,7 @@ export default function App() {
     pageNode = (
       <AccountPage
         session={session}
+        sessionError={sessionError}
         theme={theme}
         onToggleTheme={toggleTheme}
         onRefreshSession={refreshSession}

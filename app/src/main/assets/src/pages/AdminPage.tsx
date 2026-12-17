@@ -540,7 +540,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({ session, onNavigate }) => 
         method: 'PATCH',
         body: JSON.stringify(patch),
       });
-      if (!res.ok) throw new Error('Failed to update user.');
+      const data = await safeReadJson<{ error?: string }>(res);
+      if (!res.ok) throw new Error(data.error || 'Failed to update user.');
       flash('Account updated.');
       await loadAll();
     } catch (err) {
@@ -1556,7 +1557,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({ session, onNavigate }) => 
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-900/10 dark:divide-white/10">
-                {users.map((u) => (
+                {users.map((u) => {
+                  const isProtectedAdmin =
+                    u.id === session.user.id ||
+                    u.email.toLowerCase() === 'kishanparihar6266@gmail.com';
+                  return (
                   <tr key={u.id}>
                     <td className="py-3 pr-3">
                       <p className="font-semibold text-slate-900 dark:text-white">{u.displayName || u.email}</p>
@@ -1565,8 +1570,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({ session, onNavigate }) => 
                     <td className="py-3 pr-3">
                       <select
                         value={u.role}
+                        disabled={isProtectedAdmin}
                         onChange={(e) => handleUpdateUser(u.id, { role: e.target.value })}
-                        className="rounded-lg liquid-glass-subtle px-2 py-1 text-xs text-slate-900 dark:text-white bg-transparent"
+                        className="rounded-lg liquid-glass-subtle px-2 py-1 text-xs text-slate-900 dark:text-white bg-transparent disabled:opacity-60"
                       >
                         <option value="user" className="bg-slate-900 text-white">User</option>
                         <option value="developer" className="bg-slate-900 text-white">Developer</option>
@@ -1607,18 +1613,25 @@ export const AdminPage: React.FC<AdminPageProps> = ({ session, onNavigate }) => 
                       )}
                     </td>
                     <td className="py-3 text-right">
-                      <button
-                        type="button"
-                        onClick={() => handleUpdateUser(u.id, { isBlocked: !u.isBlocked })}
-                        className={`px-3 py-1 rounded-lg text-xs font-medium ${
-                          u.isBlocked ? 'bg-red-600 text-white' : 'liquid-glass-subtle text-slate-700 dark:text-slate-200'
-                        }`}
-                      >
-                        {u.isBlocked ? 'Unblock' : 'Block'}
-                      </button>
+                      {isProtectedAdmin && !u.isBlocked ? (
+                        <span className="inline-block px-3 py-1 rounded-lg text-[11px] font-medium liquid-glass-subtle text-emerald-600 dark:text-emerald-400">
+                          Protected Admin
+                        </span>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => handleUpdateUser(u.id, { isBlocked: !u.isBlocked })}
+                          className={`px-3 py-1 rounded-lg text-xs font-medium ${
+                            u.isBlocked ? 'bg-red-600 text-white' : 'liquid-glass-subtle text-slate-700 dark:text-slate-200'
+                          }`}
+                        >
+                          {u.isBlocked ? 'Unblock' : 'Block'}
+                        </button>
+                      )}
                     </td>
                   </tr>
-                ))}
+                  );
+                })}
               </tbody>
             </table>
           </div>

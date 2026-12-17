@@ -51,6 +51,7 @@ interface LibraryPayload {
 
 interface AccountPageProps {
   session: UserSessionData | null;
+  sessionError?: string | null;
   theme: 'dark' | 'light';
   onToggleTheme: () => void;
   onRefreshSession: () => Promise<void>;
@@ -59,6 +60,7 @@ interface AccountPageProps {
 
 export const AccountPage: React.FC<AccountPageProps> = ({
   session,
+  sessionError,
   theme,
   onToggleTheme,
   onRefreshSession,
@@ -260,7 +262,9 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 className="w-full rounded-xl liquid-glass-subtle px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
               />
             )}
-            {authError && <p className="text-xs text-red-500">{authError}</p>}
+            {(authError || sessionError) && (
+              <p className="text-xs text-red-500">{authError || sessionError}</p>
+            )}
             {authInfo && <p className="text-xs text-emerald-500">{authInfo}</p>}
             <button
               type="submit"
