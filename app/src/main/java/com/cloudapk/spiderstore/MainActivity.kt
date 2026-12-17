@@ -1,4 +1,4 @@
-package com.cloudapk.spidercalculator
+package com.cloudapk.spiderstore
 
 import android.annotation.SuppressLint
 import android.content.Intent
@@ -60,8 +60,8 @@ class MainActivity : AppCompatActivity() {
             allowContentAccess = true
             mediaPlaybackRequiresUserGesture = false
             mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
-            setSupportZoom(false)
-            builtInZoomControls = false
+            setSupportZoom(true)
+            builtInZoomControls = true
             displayZoomControls = false
             useWideViewPort = true
             loadWithOverviewMode = true

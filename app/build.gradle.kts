@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.cloudapk.spidercalculator"
+    namespace = "com.cloudapk.spiderstore"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.cloudapk.spidercalculator"
+        applicationId = "com.cloudapk.spiderstore"
         minSdk = 24
         targetSdk = 35
         versionCode = 1
