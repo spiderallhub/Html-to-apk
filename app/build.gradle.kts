@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.focussprint"
+    namespace = "com.cloudapk.cinestreampro"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.example.focussprint"
+        applicationId = "com.cloudapk.cinestreampro"
         minSdk = 24
         targetSdk = 35
         versionCode = 1
