@@ -1,6 +1,0 @@
-{
-  "name": "Kishanfy",
-  "description": "Lightweight, lag-free Smart TV & Android music streaming app with full-length global tracks, adaptive ambient visuals, and real-time synced lyrics.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
