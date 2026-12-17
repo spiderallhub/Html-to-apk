@@ -67,16 +67,6 @@ jobs:
           if [ -f "gradle.properties" ]; then
             sed -i '/^org\.gradle\.java\.home=/d' gradle.properties || true
           fi
-          if [ ! -f "app/${rootDir}/debug.keystore" ]; then
-            mkdir -p "$(dirname "app/${rootDir}/debug.keystore")"
-            if [ "android" = "android" ] && [ "upload" = "androiddebugkey" ] && [ "android" = "android" ]; then
-              cp ~/.android/debug.keystore "app/${rootDir}/debug.keystore"
-            else
-              keytool -genkeypair -v -keystore "app/${rootDir}/debug.keystore" -storepass "android" -alias "upload" -keypass "android" -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
-            fi
-          fi
-          if [ ! -f "./debug.keystore" ]; then cp ~/.android/debug.keystore ./debug.keystore; fi
-          if [ -d "./app" ] && [ ! -f "./app/debug.keystore" ]; then cp ~/.android/debug.keystore ./app/debug.keystore; fi
           if [ -f "./gradlew" ] && [ -f "./gradle/wrapper/gradle-wrapper.jar" ]; then
             sed -i 's/\r$//' ./gradlew
             chmod +x ./gradlew
@@ -89,7 +79,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: app-apk
-          path: |
-            app/build/outputs/apk/debug/app-debug.apk
-            **/build/outputs/apk/**/*.apk
+          path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
