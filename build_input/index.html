@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpiderStore — Liquid Glass Preview</title>
+<style>
+:root{--bg:#080b13;--panel:rgba(255,255,255,.075);--line:rgba(255,255,255,.13);--muted:#9ca8bd;--blue:#73b7ff;--text:#f5f8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#17345b 0,transparent 36%),radial-gradient(ellipse at 90% 25%,#28205b 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(120deg,transparent 20%,rgba(255,255,255,.025),transparent 65%)}
+.wrap{max-width:1160px;margin:auto;padding:28px 24px 110px}.top{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:30px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:23px;letter-spacing:-.8px}.logo{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(128,196,255,.42),rgba(121,92,255,.18));border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 1px #ffffff55,0 8px 28px #367dff33;font-size:23px}.topright{display:flex;align-items:center;gap:12px}.pill,.iconbtn,.search,.card,.hero,.category,.bottom{background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 35px #0003}.pill{padding:10px 15px;border-radius:30px;color:#dce8fa;font-size:13px}.iconbtn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:17px}
+.hero{border-radius:30px;padding:34px;position:relative;overflow:hidden;background:linear-gradient(115deg,rgba(63,132,218,.24),rgba(111,83,211,.13) 55%,rgba(255,255,255,.04));margin-bottom:28px}.hero:after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;right:7%;top:-100px;background:radial-gradient(circle,rgba(105,181,255,.28),transparent 68%);filter:blur(4px)}.eyebrow{color:#9dcfff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:750}.hero h1{font-size:clamp(32px,5vw,54px);letter-spacing:-2px;line-height:1.04;margin:12px 0}.hero p{color:#c0cce0;max-width:520px;line-height:1.6;margin:0 0 23px}.search{height:54px;border-radius:18px;display:flex;align-items:center;gap:12px;padding:0 17px;max-width:610px;color:#aab7cb}.search input{background:transparent;border:0;outline:0;color:white;width:100%;font-size:15px}.search input::placeholder{color:#aab7cb}.sectionhead{display:flex;align-items:end;justify-content:space-between;margin:28px 0 15px}.sectionhead h2{font-size:20px;margin:0;letter-spacing:-.5px}.see{font-size:13px;color:#8dc5ff}.categories{display:flex;gap:10px;overflow:auto;padding-bottom:6px}.category{white-space:nowrap;border-radius:15px;padding:11px 15px;color:#dce8fa;font-size:13px}.category.active{background:rgba(94,163,255,.22);border-color:#78baff88;color:#fff}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{border-radius:22px;padding:16px;min-width:0;transition:.22s transform,.22s border-color}.card:hover{transform:translateY(-4px);border-color:#8bc6ff88}.apphead{display:flex;align-items:center;gap:12px}.appicon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:25px;flex-shrink:0;box-shadow:inset 0 1px 0 #ffffff66}.wa{background:linear-gradient(145deg,#34d399,#087b61)}.music{background:linear-gradient(145deg,#ff7b9d,#a72c6d)}.game{background:linear-gradient(145deg,#ffbb55,#e35b32)}.photo{background:linear-gradient(145deg,#9c8cff,#5144b8)}.appname{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dev{font-size:11px;color:var(--muted);margin-top:4px}.meta{display:flex;justify-content:space-between;color:#aebbd0;font-size:11px;margin:15px 0 13px}.download{width:100%;border:1px solid #8fc7ff55;border-radius:13px;padding:10px;background:linear-gradient(110deg,rgba(91,163,255,.24),rgba(156,133,255,.18));color:#eaf5ff;font-weight:700;font-size:12px}.feature{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.feature .card{padding:20px}.feature h3{margin:9px 0 6px}.feature p{font-size:13px;line-height:1.5;color:#b7c4d8;margin:0 0 14px}.featurevisual{min-height:160px;border-radius:18px;background:radial-gradient(circle at 65% 35%,#7bbaff88,transparent 35%),linear-gradient(135deg,#233f76,#33245f 65%,#10182c);display:grid;place-items:center;font-size:65px;border:1px solid #ffffff1c}.bottom{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:7px;padding:9px;border-radius:24px;z-index:5;background:rgba(20,27,43,.78)}.navitem{padding:10px 17px;border-radius:16px;color:#aab7cb;font-size:12px}.navitem.active{background:rgba(104,174,255,.2);color:white;border:1px solid #ffffff20}.foot{text-align:center;color:#77849a;font-size:11px;margin-top:36px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:20px 16px 105px}.hero{padding:25px}.feature{grid-template-columns:1fr}.featurevisual{min-height:130px}.topright .pill{display:none}}
+@media(max-width:420px){.brand{font-size:20px}.grid{gap:10px}.card{padding:12px}.appicon{width:45px;height:45px}.bottom{width:calc(100% - 28px);justify-content:space-around}.navitem{padding:10px 11px}.hero h1{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">🕷</div>SpiderStore</div>
+    <div class="topright"><div class="pill">Discover · Download · Explore</div><button class="iconbtn" aria-label="Profile">♙</button></div>
+  </header>
+  <section class="hero">
+    <div class="eyebrow">Your app universe</div>
+    <h1>Find your next<br>favorite app.</h1>
+    <p>Explore apps and games in one beautifully simple place. Discover what's new, what's popular, and what fits you.</p>
+    <label class="search"><span>⌕</span><input id="search" placeholder="Search apps, games and more..." oninput="filterApps()"><span>⌘ K</span></label>
+  </section>
+  <div class="sectionhead"><h2>Explore categories</h2><span class="see">View all →</span></div>
+  <div class="categories">
+    <div class="category active">✦ For you</div><div class="category">🎮 Games</div><div class="category">♫ Music</div><div class="category">▣ Social</div><div class="category">▧ Photography</div><div class="category">⚙ Tools</div>
+  </div>
+  <div class="sectionhead"><h2>Trending apps</h2><span class="see">See all →</span></div>
+  <div class="grid" id="apps">
+    <article class="card" data-name="whatsapp"><div class="apphead"><div class="appicon wa">☎</div><div><div class="appname">WhatsApp Messenger</div><div class="dev">WhatsApp LLC</div></div></div><div class="meta"><span>★ 4.5</span><span>Social</span></div><button class="download">View app ↗</button></article>
+    <article class="card" data-name="spotify"><div class="apphead"><div class="appicon music">♫</div><div><div class="appname">Spotify</div><div class="dev">Spotify AB</div></div></div><div class="meta"><span>★ 4.6</span><span>Music</span></div><button class="download">View app ↗</button></article>
+    <article class="card" data-name="subway surfers"><div class="apphead"><div class="appicon game">🏃</div><div><div class="appname">Subway Surfers</div><div class="dev">SYBO Games</div></div></div><div class="meta"><span>★ 4.4</span><span>Arcade</span></div><button class="download">View app ↗</button></article>
+    <article class="card" data-name="lightroom"><div class="apphead"><div class="appicon photo">◈</div><div><div class="appname">Lightroom</div><div class="dev">Adobe</div></div></div><div class="meta"><span>★ 4.7</span><span>Photography</span></div><button class="download">View app ↗</button></article>
+  </div>
+  <div class="sectionhead"><h2>Editor's spotlight</h2><span class="see">Explore picks →</span></div>
+  <section class="feature">
+    <div class="card"><div class="eyebrow">This week's pick</div><h3>Discover something brilliant.</h3><p>A hand-picked collection of useful apps, creative tools and games worth exploring.</p><button class="download">Explore collection →</button></div>
+    <div class="featurevisual">✦</div>
+  </section>
+  <div class="foot">SpiderStore preview · Sample app listings only · Not real download links</div>
+</div>
+<nav class="bottom"><div class="navitem active">⌂ Home</div><div class="navitem">⌕ Search</div><div class="navitem">▦ Categories</div><div class="navitem">♡ Saved</div></nav>
+<script>
+function filterApps(){const q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('#apps .card').forEach(card=>{card.style.display=card.dataset.name.includes(q)?'block':'none'})}
+document.querySelectorAll('.category').forEach(el=>el.addEventListener('click',()=>{document.querySelector('.category.active')?.classList.remove('active');el.classList.add('active')}));
+document.querySelectorAll('.navitem').forEach(el=>el.addEventListener('click',()=>{document.querySelector('.navitem.active')?.classList.remove('active');el.classList.add('active')}));
+</script>
+</body>
+</html>
