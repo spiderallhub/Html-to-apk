@@ -1,4 +1,4 @@
-package com.cloudapk.cinestream
+package com.cloudapk.spidercalculator
 
 import android.annotation.SuppressLint
 import android.content.Intent
@@ -27,7 +27,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val fullscreenMode = false
+        val fullscreenMode = true
         if (fullscreenMode) {
             WindowCompat.setDecorFitsSystemWindows(window, false)
             val controller = WindowInsetsControllerCompat(window, window.decorView)

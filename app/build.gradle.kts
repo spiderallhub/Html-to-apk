@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.cloudapk.cinestream"
+    namespace = "com.cloudapk.spidercalculator"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.cloudapk.cinestream"
+        applicationId = "com.cloudapk.spidercalculator"
         minSdk = 24
         targetSdk = 35
         versionCode = 1
