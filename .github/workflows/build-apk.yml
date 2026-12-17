@@ -1,244 +1,43 @@
-name: Build Signed Android APK
+name: Build Android APK
 
 on:
   push:
-    paths:
-      - "build_input/config.json"
   workflow_dispatch:
 
-permissions:
-  contents: write
-
 jobs:
-  build-apk:
+  build:
+    name: Build Debug APK
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Compile, Zipalign & Sign APK
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build Debug APK
         run: |
-          set -euo pipefail
-
-          APP_NAME=$(jq -r ".appName // \"My Web App\"" build_input/config.json)
-          PACKAGE_NAME=$(jq -r ".packageName // \"com.htmlapp.myapp\"" build_input/config.json)
-          BUILD_ID=$(jq -r ".buildId // \"manual\"" build_input/config.json)
-          FULLSCREEN=$(jq -r ".fullscreen // false" build_input/config.json)
-          HAS_ICON=$(jq -r ".hasIcon // false" build_input/config.json)
-
-          SAFE_NAME=$(echo "$APP_NAME" | tr -cd "[:alnum:]_-")
-          if [ -z "$SAFE_NAME" ]; then SAFE_NAME="app"; fi
-          PKG_PATH=$(echo "$PACKAGE_NAME" | tr "." "/")
-
-          ANDROID_SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
-          BUILD_TOOLS=$(ls -d "$ANDROID_SDK/build-tools/"* | sort -V | tail -n 1)
-          PLATFORM_DIR=$(ls -d "$ANDROID_SDK/platforms/android-"* | sort -V | tail -n 1)
-          ANDROID_JAR="$PLATFORM_DIR/android.jar"
-          TARGET_SDK=$(basename "$PLATFORM_DIR" | sed "s/android-//")
-
-          echo "Using Build Tools: $BUILD_TOOLS | Target SDK: $TARGET_SDK"
-
-          rm -rf work
-          mkdir -p work/res/drawable work/res/values work/assets "work/src/$PKG_PATH" work/gen work/obj work/dex
-
-          cp build_input/index.html work/assets/index.html
-
-          if [ "$HAS_ICON" = "true" ] && [ -f build_input/icon.png ]; then
-            cp build_input/icon.png work/res/drawable/ic_launcher.png
+          if [ -f "./gradlew" ]; then
+            chmod +x ./gradlew
+            ./gradlew assembleDebug --no-daemon
           else
-            python3 - << "PYEOF"
-          import zlib, struct
-          w, h = 192, 192
-          rows = []
-          for y in range(h):
-              row = bytearray([0])
-              for x in range(w):
-                  dx, dy = x - 96, y - 96
-                  if dx*dx + dy*dy < 58*58:
-                      row.extend((255, 255, 255, 255))
-                  else:
-                      row.extend((59, 130, 246, 255))
-              rows.append(bytes(row))
-          raw = b"".join(rows)
-          def chunk(t, d):
-              return struct.pack("!I", len(d)) + t + d + struct.pack("!I", zlib.crc32(t + d) & 0xffffffff)
-          png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack("!IIBBBBB", w, h, 8, 6, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b"")
-          with open("work/res/drawable/ic_launcher.png", "wb") as f:
-              f.write(png)
-          PYEOF
+            gradle assembleDebug --no-daemon
           fi
 
-          ESCAPED_NAME=$(python3 -c "import sys, xml.sax.saxutils as x; print(x.escape(sys.argv[1]))" "$APP_NAME")
-          cat > work/res/values/strings.xml << EOF
-          <?xml version="1.0" encoding="utf-8"?>
-          <resources>
-              <string name="app_name">${ESCAPED_NAME}</string>
-          </resources>
-          EOF
-
-          if [ "$FULLSCREEN" = "true" ]; then
-            APP_THEME="@android:style/Theme.NoTitleBar.Fullscreen"
-          else
-            APP_THEME="@android:style/Theme.NoTitleBar"
-          fi
-
-          cat > work/AndroidManifest.xml << EOF
-          <?xml version="1.0" encoding="utf-8"?>
-          <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-              package="${PACKAGE_NAME}"
-              android:versionCode="1"
-              android:versionName="1.0">
-              <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="${TARGET_SDK}" />
-              <uses-permission android:name="android.permission.INTERNET" />
-              <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-              <application
-                  android:label="@string/app_name"
-                  android:icon="@drawable/ic_launcher"
-                  android:usesCleartextTraffic="true"
-                  android:hardwareAccelerated="true">
-                  <activity
-                      android:name=".MainActivity"
-                      android:exported="true"
-                      android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize"
-                      android:theme="${APP_THEME}">
-                      <intent-filter>
-                          <action android:name="android.intent.action.MAIN" />
-                          <category android:name="android.intent.category.LAUNCHER" />
-                      </intent-filter>
-                  </activity>
-              </application>
-          </manifest>
-          EOF
-
-          cat > "work/src/$PKG_PATH/MainActivity.java" << EOF
-          package ${PACKAGE_NAME};
-
-          import android.app.Activity;
-          import android.content.Intent;
-          import android.graphics.Color;
-          import android.net.Uri;
-          import android.os.Build;
-          import android.os.Bundle;
-          import android.view.View;
-          import android.view.ViewGroup;
-          import android.view.Window;
-          import android.webkit.WebChromeClient;
-          import android.webkit.WebResourceRequest;
-          import android.webkit.WebSettings;
-          import android.webkit.WebView;
-          import android.webkit.WebViewClient;
-          import android.widget.FrameLayout;
-
-          public class MainActivity extends Activity {
-              private WebView webView;
-              private FrameLayout rootLayout;
-              private View customView;
-              private WebChromeClient.CustomViewCallback customViewCallback;
-
-              @Override
-              protected void onCreate(Bundle savedInstanceState) {
-                  super.onCreate(savedInstanceState);
-                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                      Window window = getWindow();
-                      window.setStatusBarColor(Color.parseColor("#0b0d12"));
-                  }
-                  rootLayout = new FrameLayout(this);
-                  rootLayout.setBackgroundColor(Color.parseColor("#0b0d12"));
-                  webView = new WebView(this);
-                  webView.setBackgroundColor(Color.parseColor("#0b0d12"));
-                  WebSettings s = webView.getSettings();
-                  s.setJavaScriptEnabled(true);
-                  s.setDomStorageEnabled(true);
-                  s.setDatabaseEnabled(true);
-                  s.setAllowFileAccess(true);
-                  s.setAllowUniversalAccessFromFileURLs(true);
-                  s.setMediaPlaybackRequiresUserGesture(false);
-                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                      s.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
-                  }
-                  webView.setWebViewClient(new WebViewClient() {
-                      @Override
-                      public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                          Uri uri = request.getUrl();
-                          String scheme = uri.getScheme();
-                          if ("http".equals(scheme) || "https".equals(scheme) || "file".equals(scheme)) {
-                              return false;
-                          }
-                          try {
-                              startActivity(new Intent(Intent.ACTION_VIEW, uri));
-                          } catch (Exception ignored) {}
-                          return true;
-                      }
-                  });
-                  webView.setWebChromeClient(new WebChromeClient() {
-                      @Override
-                      public void onShowCustomView(View view, CustomViewCallback callback) {
-                          if (customView != null) { onHideCustomView(); }
-                          customView = view;
-                          customViewCallback = callback;
-                          webView.setVisibility(View.GONE);
-                          rootLayout.addView(customView, new FrameLayout.LayoutParams(
-                              ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-                      }
-                      @Override
-                      public void onHideCustomView() {
-                          if (customView == null) return;
-                          rootLayout.removeView(customView);
-                          customView = null;
-                          if (customViewCallback != null) customViewCallback.onCustomViewHidden();
-                          webView.setVisibility(View.VISIBLE);
-                      }
-                  });
-                  rootLayout.addView(webView, new FrameLayout.LayoutParams(
-                      ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-                  setContentView(rootLayout);
-                  webView.loadUrl("file:///android_asset/index.html");
-              }
-
-              @Override
-              public void onBackPressed() {
-                  if (customView != null) {
-                      webView.getWebChromeClient().onHideCustomView();
-                  } else if (webView != null && webView.canGoBack()) {
-                      webView.goBack();
-                  } else {
-                      super.onBackPressed();
-                  }
-              }
-          }
-          EOF
-
-          "$BUILD_TOOLS/aapt2" compile --dir work/res -o work/res.zip
-          "$BUILD_TOOLS/aapt2" link -o work/unaligned.apk -I "$ANDROID_JAR" --manifest work/AndroidManifest.xml -A work/assets work/res.zip --java work/gen
-          javac -source 11 -target 11 -cp "$ANDROID_JAR" -d work/obj $(find work/gen work/src -name "*.java")
-          "$BUILD_TOOLS/d8" --min-api 21 --lib "$ANDROID_JAR" --output work/dex $(find work/obj -name "*.class")
-          zip -j work/unaligned.apk work/dex/classes.dex
-          "$BUILD_TOOLS/zipalign" -f -p 4 work/unaligned.apk work/aligned.apk
-
-          keytool -genkeypair -noprompt -keystore work/release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias appkey -storepass 123456 -keypass 123456 -dname "CN=HTML2APK,O=Studio,C=IN"
-          "$BUILD_TOOLS/apksigner" sign --ks work/release.jks --ks-pass pass:123456 --key-pass pass:123456 --out "work/${SAFE_NAME}.apk" work/aligned.apk
-          "$BUILD_TOOLS/apksigner" verify "work/${SAFE_NAME}.apk"
-
-          mkdir -p builds
-          cp "work/${SAFE_NAME}.apk" builds/latest.apk
-          SIZE_BYTES=$(stat -c%s builds/latest.apk)
-          BUILT_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
-
-          jq -n \
-            --arg buildId "$BUILD_ID" \
-            --arg appName "$APP_NAME" \
-            --arg packageName "$PACKAGE_NAME" \
-            --arg fileName "${SAFE_NAME}.apk" \
-            --argjson sizeBytes "$SIZE_BYTES" \
-            --arg builtAt "$BUILT_AT" \
-            "{buildId: \$buildId, appName: \$appName, packageName: \$packageName, fileName: \$fileName, sizeBytes: \$sizeBytes, builtAt: \$builtAt}" > builds/latest-meta.json
-
-          git config user.name "HTML to APK Studio"
-          git config user.email "bot@html2apk.studio"
-          git add builds/latest.apk builds/latest-meta.json
-          git commit -m "APK build ${BUILD_ID} [skip ci]" || true
-          git push
-
-          gh release create "build-${BUILD_ID}" "work/${SAFE_NAME}.apk" --title "${APP_NAME} (${BUILD_ID})" --notes "Signed Android APK built by HTML to APK Studio" || true
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
