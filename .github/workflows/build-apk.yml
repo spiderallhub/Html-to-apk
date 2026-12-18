@@ -67,6 +67,8 @@ jobs:
           if [ -f "gradle.properties" ]; then
             sed -i '/^org\.gradle\.java\.home=/d' gradle.properties || true
           fi
+          if [ ! -f "./debug.keystore" ]; then cp ~/.android/debug.keystore ./debug.keystore; fi
+          if [ -d "./app" ] && [ ! -f "./app/debug.keystore" ]; then cp ~/.android/debug.keystore ./app/debug.keystore; fi
           if [ -f "./gradlew" ] && [ -f "./gradle/wrapper/gradle-wrapper.jar" ]; then
             sed -i 's/\r$//' ./gradlew
             chmod +x ./gradlew
@@ -79,5 +81,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: app-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            **/build/outputs/apk/**/*.apk
           if-no-files-found: error

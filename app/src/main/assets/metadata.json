@@ -1,6 +1,0 @@
-{
-  "name": "SpiderStore",
-  "description": "Discover. Download. Explore. Verified Android APK distribution marketplace with SHA-256 checksum verification, version history, developer portal, and Liquid Glass UI.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
