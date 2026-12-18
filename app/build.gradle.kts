@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.studio.studiosampleapp"
+    namespace = "com.studio.cloudappdriver"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.studio.studiosampleapp"
+        applicationId = "com.studio.cloudappdriver"
         minSdk = 24
         targetSdk = 35
         versionCode = 1

@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Studio Sample App"
+rootProject.name = "Cloud app driver"
 include(":app")

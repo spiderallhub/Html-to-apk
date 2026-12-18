@@ -1,0 +1,6 @@
+{
+  "name": "Cloud APK Builder",
+  "description": "Compile HTML, Web Bundles, Kotlin, and Android Gradle projects into real installable Android APKs using GitHub Actions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

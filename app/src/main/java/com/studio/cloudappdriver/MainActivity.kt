@@ -1,4 +1,4 @@
-package com.studio.studiosampleapp
+package com.studio.cloudappdriver
 
 import android.os.Bundle
 import android.widget.Button
