@@ -1,4 +1,4 @@
-package com.studio.cloudapkbuilder
+package com.cloudapk.cloudapkbuilder
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -179,6 +179,10 @@ class MainActivity : AppCompatActivity() {
             controller.hide(WindowInsetsCompat.Type.systemBars())
         } else {
             enableEdgeToEdge()
+            @Suppress("DEPRECATION")
+            window.statusBarColor = launchColor
+            @Suppress("DEPRECATION")
+            window.navigationBarColor = launchColor
             val controller = WindowInsetsControllerCompat(window, window.decorView)
             controller.isAppearanceLightStatusBars = false
             controller.isAppearanceLightNavigationBars = false
@@ -189,6 +193,14 @@ class MainActivity : AppCompatActivity() {
             layoutParams = ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT
+            )
+        }
+
+        val safeContentFrame = FrameLayout(this).apply {
+            setBackgroundColor(launchColor)
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
             )
         }
 
@@ -216,7 +228,8 @@ class MainActivity : AppCompatActivity() {
             webView
         }
 
-        rootLayout.addView(contentView)
+        safeContentFrame.addView(contentView)
+        rootLayout.addView(safeContentFrame)
 
         if (true) {
             val splash = LinearLayout(this).apply {
@@ -283,11 +296,16 @@ class MainActivity : AppCompatActivity() {
         setContentView(rootLayout)
 
         if (!fullscreenMode) {
-            ViewCompat.setOnApplyWindowInsetsListener(contentView) { view, windowInsets ->
-                val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
+            ViewCompat.setOnApplyWindowInsetsListener(rootLayout) { view, windowInsets ->
+                val insets = windowInsets.getInsets(
+                    WindowInsetsCompat.Type.systemBars() or
+                        WindowInsetsCompat.Type.displayCutout() or
+                        WindowInsetsCompat.Type.ime()
+                )
                 view.setPadding(insets.left, insets.top, insets.right, insets.bottom)
                 WindowInsetsCompat.CONSUMED
             }
+            ViewCompat.requestApplyInsets(rootLayout)
         }
 
         WebView.setWebContentsDebuggingEnabled(true)

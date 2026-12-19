@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.studio.cloudapkbuilder"
+    namespace = "com.cloudapk.cloudapkbuilder"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.studio.cloudapkbuilder"
+        applicationId = "com.cloudapk.cloudapkbuilder"
         minSdk = 24
         targetSdk = 35
         versionCode = 1

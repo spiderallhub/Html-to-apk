@@ -46987,17 +46987,17 @@ var require_jsx_runtime = __commonJS({
   }
 });
 
-// ../../tmp/cab-web-bundle-voO0DL/src/src/main.tsx
+// ../../tmp/cab-web-bundle-XTZMF1/src/src/main.tsx
 init_define_import_meta_env();
 init_define_process_env();
 var import_client = __toESM(require_client(), 1);
 
-// ../../tmp/cab-web-bundle-voO0DL/src/src/App.tsx
+// ../../tmp/cab-web-bundle-XTZMF1/src/src/App.tsx
 init_define_import_meta_env();
 init_define_process_env();
 var import_react12 = __toESM(require_react(), 1);
 
-// ../../tmp/cab-web-bundle-voO0DL/src/src/components/AppConfigPanel.tsx
+// ../../tmp/cab-web-bundle-XTZMF1/src/src/components/AppConfigPanel.tsx
 init_define_import_meta_env();
 init_define_process_env();
 var import_lucide_react = __toESM(require_lucide_react(), 1);
@@ -47528,7 +47528,7 @@ function ToggleRow({
   ] });
 }
 
-// ../../tmp/cab-web-bundle-voO0DL/src/src/components/BuildHistoryTable.tsx
+// ../../tmp/cab-web-bundle-XTZMF1/src/src/components/BuildHistoryTable.tsx
 init_define_import_meta_env();
 init_define_process_env();
 var import_lucide_react2 = __toESM(require_lucide_react(), 1);
@@ -47776,13 +47776,13 @@ function BuildHistoryTable({
   );
 }
 
-// ../../tmp/cab-web-bundle-voO0DL/src/src/components/GitHubSetupPanel.tsx
+// ../../tmp/cab-web-bundle-XTZMF1/src/src/components/GitHubSetupPanel.tsx
 init_define_import_meta_env();
 init_define_process_env();
 var import_lucide_react3 = __toESM(require_lucide_react(), 1);
 var import_react3 = __toESM(require_react(), 1);
 
-// ../../tmp/cab-web-bundle-voO0DL/src/src/utils/http.ts
+// ../../tmp/cab-web-bundle-XTZMF1/src/src/utils/http.ts
 init_define_import_meta_env();
 init_define_process_env();
 async function readApiJson(res) {
@@ -47800,7 +47800,7 @@ async function readApiJson(res) {
   }
 }
 
-// ../../tmp/cab-web-bundle-voO0DL/src/src/components/GitHubSetupPanel.tsx
+// ../../tmp/cab-web-bundle-XTZMF1/src/src/components/GitHubSetupPanel.tsx
 var import_jsx_runtime3 = __toESM(require_jsx_runtime(), 1);
 function GitHubSetupPanel({
   connection,
@@ -48076,7 +48076,7 @@ function GitHubSetupPanel({
   );
 }
 
-// ../../tmp/cab-web-bundle-voO0DL/src/src/components/LiveBuildPipeline.tsx
+// ../../tmp/cab-web-bundle-XTZMF1/src/src/components/LiveBuildPipeline.tsx
 init_define_import_meta_env();
 init_define_process_env();
 var import_lucide_react4 = __toESM(require_lucide_react(), 1);
@@ -48311,13 +48311,13 @@ function LiveBuildPipeline({
   );
 }
 
-// ../../tmp/cab-web-bundle-voO0DL/src/src/components/SourceInputPanel.tsx
+// ../../tmp/cab-web-bundle-XTZMF1/src/src/components/SourceInputPanel.tsx
 init_define_import_meta_env();
 init_define_process_env();
 var import_lucide_react5 = __toESM(require_lucide_react(), 1);
 var import_react5 = __toESM(require_react(), 1);
 
-// ../../tmp/cab-web-bundle-voO0DL/src/src/constants/templates.ts
+// ../../tmp/cab-web-bundle-XTZMF1/src/src/constants/templates.ts
 init_define_import_meta_env();
 init_define_process_env();
 var STARTER_HTML = `<!DOCTYPE html>
@@ -48584,7 +48584,7 @@ var FILE_STUDIO_HTML = `<!DOCTYPE html>
 </body>
 </html>`;
 
-// ../../tmp/cab-web-bundle-voO0DL/src/src/components/SourceInputPanel.tsx
+// ../../tmp/cab-web-bundle-XTZMF1/src/src/components/SourceInputPanel.tsx
 var import_jsx_runtime5 = __toESM(require_jsx_runtime(), 1);
 function formatBytes2(bytes) {
   if (bytes < 1024) return `${bytes} B`;
@@ -49193,13 +49193,13 @@ function SourceInputPanel({
   ] });
 }
 
-// ../../tmp/cab-web-bundle-voO0DL/src/src/components/studio/AndroidStudioWorkspace.tsx
+// ../../tmp/cab-web-bundle-XTZMF1/src/src/components/studio/AndroidStudioWorkspace.tsx
 init_define_import_meta_env();
 init_define_process_env();
 var import_lucide_react12 = __toESM(require_lucide_react(), 1);
 var import_react11 = __toESM(require_react(), 1);
 
-// ../../tmp/cab-web-bundle-voO0DL/src/src/components/studio/CodeHighlightEditor.tsx
+// ../../tmp/cab-web-bundle-XTZMF1/src/src/components/studio/CodeHighlightEditor.tsx
 init_define_import_meta_env();
 init_define_process_env();
 var import_lucide_react6 = __toESM(require_lucide_react(), 1);
@@ -49627,7 +49627,7 @@ function CodeHighlightEditor({
   ] });
 }
 
-// ../../tmp/cab-web-bundle-voO0DL/src/src/components/studio/CreateProjectModal.tsx
+// ../../tmp/cab-web-bundle-XTZMF1/src/src/components/studio/CreateProjectModal.tsx
 init_define_import_meta_env();
 init_define_process_env();
 var import_lucide_react7 = __toESM(require_lucide_react(), 1);
@@ -49906,13 +49906,13 @@ function CreateProjectModal({
   ] }) });
 }
 
-// ../../tmp/cab-web-bundle-voO0DL/src/src/components/studio/StudioAppPreview.tsx
+// ../../tmp/cab-web-bundle-XTZMF1/src/src/components/studio/StudioAppPreview.tsx
 init_define_import_meta_env();
 init_define_process_env();
 var import_lucide_react9 = __toESM(require_lucide_react(), 1);
 var import_react9 = __toESM(require_react(), 1);
 
-// ../../tmp/cab-web-bundle-voO0DL/src/src/components/studio/ComposePreviewRenderer.tsx
+// ../../tmp/cab-web-bundle-XTZMF1/src/src/components/studio/ComposePreviewRenderer.tsx
 init_define_import_meta_env();
 init_define_process_env();
 var import_lucide_react8 = __toESM(require_lucide_react(), 1);
@@ -51094,7 +51094,7 @@ ${extra}`);
   );
 }
 
-// ../../tmp/cab-web-bundle-voO0DL/src/src/components/studio/StudioAppPreview.tsx
+// ../../tmp/cab-web-bundle-XTZMF1/src/src/components/studio/StudioAppPreview.tsx
 var import_jsx_runtime9 = __toESM(require_jsx_runtime(), 1);
 function getAttr(el, name) {
   return el.getAttribute(`android:${name}`) || el.getAttribute(`app:${name}`) || el.getAttribute(name) || null;
@@ -51733,7 +51733,7 @@ function StudioAppPreview({
   ] });
 }
 
-// ../../tmp/cab-web-bundle-voO0DL/src/src/components/studio/StudioBuildConsole.tsx
+// ../../tmp/cab-web-bundle-XTZMF1/src/src/components/studio/StudioBuildConsole.tsx
 init_define_import_meta_env();
 init_define_process_env();
 var import_lucide_react10 = __toESM(require_lucide_react(), 1);
@@ -51855,7 +51855,7 @@ function StudioBuildConsole({
   ] });
 }
 
-// ../../tmp/cab-web-bundle-voO0DL/src/src/components/studio/StudioFileExplorer.tsx
+// ../../tmp/cab-web-bundle-XTZMF1/src/src/components/studio/StudioFileExplorer.tsx
 init_define_import_meta_env();
 init_define_process_env();
 var import_lucide_react11 = __toESM(require_lucide_react(), 1);
@@ -52168,7 +52168,7 @@ function StudioFileExplorer({
   ] });
 }
 
-// ../../tmp/cab-web-bundle-voO0DL/src/src/components/studio/AndroidStudioWorkspace.tsx
+// ../../tmp/cab-web-bundle-XTZMF1/src/src/components/studio/AndroidStudioWorkspace.tsx
 var import_jsx_runtime12 = __toESM(require_jsx_runtime(), 1);
 function AndroidStudioWorkspace({
   githubConnected,
@@ -53099,7 +53099,7 @@ function AndroidStudioWorkspace({
   ] });
 }
 
-// ../../tmp/cab-web-bundle-voO0DL/src/src/components/TokenGuideModal.tsx
+// ../../tmp/cab-web-bundle-XTZMF1/src/src/components/TokenGuideModal.tsx
 init_define_import_meta_env();
 init_define_process_env();
 var import_lucide_react13 = __toESM(require_lucide_react(), 1);
@@ -53183,7 +53183,7 @@ function TokenGuideModal({ open, onClose }) {
   );
 }
 
-// ../../tmp/cab-web-bundle-voO0DL/src/src/App.tsx
+// ../../tmp/cab-web-bundle-XTZMF1/src/src/App.tsx
 var import_jsx_runtime14 = __toESM(require_jsx_runtime(), 1);
 var LOCAL_HISTORY_KEY = "cloud_apk_builder_history_v1";
 var JAVA_KEYWORDS = /* @__PURE__ */ new Set([
@@ -53941,7 +53941,7 @@ function App() {
   ] });
 }
 
-// ../../tmp/cab-web-bundle-voO0DL/src/src/main.tsx
+// ../../tmp/cab-web-bundle-XTZMF1/src/src/main.tsx
 var import_jsx_runtime15 = __toESM(require_jsx_runtime(), 1);
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime15.jsx)(App, {}));
 /*! Bundled license information:
