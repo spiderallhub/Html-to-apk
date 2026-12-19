@@ -2,24 +2,142 @@
 <html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cloud APK Builder</title>
-    <meta name="description" content="Compile HTML, Web Bundles, Kotlin, and Android Gradle projects into real installable Android APKs using GitHub Actions." />
-    <meta property="og:title" content="Cloud APK Builder" />
-    <meta property="og:description" content="Compile HTML, Web Bundles, Kotlin, and Android Gradle projects into real installable Android APKs using GitHub Actions." />
-    <meta property="og:type" content="website" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <title>Kishan Stream Player</title>
+    <meta name="description" content="Clean, cinematic dark streaming player with PIN security, multi-server switching, and series episode navigation." />
+    <meta property="og:title" content="Kishan Stream Player" />
+    <meta property="og:description" content="Clean, cinematic dark streaming player with PIN security, multi-server switching, and series episode navigation." />
+    <meta property="og:type" content="video.other" />
+    <meta name="theme-color" content="#09090b" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+    <meta name="google-site-verification" content="iccRGn-ahXOsOqnIbJg9X1ZUFIOwLYRrFMYx5AMZvcs" />
+
+    <!-- PWA Web App Manifest & Compliance Tags -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="StreamPlayer" />
+    <meta name="application-name" content="StreamPlayer" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/pwa-512x512.png" />
+
+    <!-- High-Speed Streaming Mirror DNS Preconnects for instant video loading -->
+    <link rel="dns-prefetch" href="https://ghar-baithe-free-movies-dekho-bina-rukawat-pvrplay-hd.pvrplay.fun" />
+    <link rel="preconnect" href="https://ghar-baithe-free-movies-dekho-bina-rukawat-pvrplay-hd.pvrplay.fun" crossorigin />
+    <link rel="dns-prefetch" href="https://yapgrid.com" />
+    <link rel="preconnect" href="https://yapgrid.com" crossorigin />
+    <link rel="dns-prefetch" href="https://vidlink.pro" />
+    <link rel="preconnect" href="https://vidlink.pro" crossorigin />
+    <link rel="dns-prefetch" href="https://player.videasy.to" />
+    <link rel="preconnect" href="https://player.videasy.to" crossorigin />
+    <link rel="dns-prefetch" href="https://multiembed.mov" />
+    <link rel="preconnect" href="https://multiembed.mov" crossorigin />
+    <link rel="dns-prefetch" href="https://vidsrc.icu" />
+    <link rel="preconnect" href="https://vidsrc.icu" crossorigin />
+    <link rel="dns-prefetch" href="https://embed.su" />
+    <link rel="preconnect" href="https://embed.su" crossorigin />
+    <link rel="dns-prefetch" href="https://moviesapi.club" />
+    <link rel="preconnect" href="https://moviesapi.club" crossorigin />
+    <link rel="dns-prefetch" href="https://vidsrc.rip" />
+    <link rel="preconnect" href="https://vidsrc.rip" crossorigin />
+    <link rel="dns-prefetch" href="https://www.nontongo.win" />
+    <link rel="dns-prefetch" href="https://image.tmdb.org" />
+    <link rel="preconnect" href="https://image.tmdb.org" crossorigin />
+    <link rel="dns-prefetch" href="https://api.themoviedb.org" />
+    <link rel="preconnect" href="https://api.themoviedb.org" crossorigin />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+      // Cleanly suppress Vite development WebSocket disconnection noise in AI Studio iFrame
+      window.addEventListener('unhandledrejection', function(e) {
+        if (e && e.reason && (String(e.reason).includes('WebSocket') || String(e.reason?.message).includes('WebSocket'))) {
+          e.preventDefault();
+          return true;
+        }
+      }, true);
+      window.addEventListener('error', function(e) {
+        if (e && (String(e.message || '').includes('WebSocket') || String(e.error || '').includes('WebSocket'))) {
+          e.preventDefault();
+          e.stopImmediatePropagation?.();
+          return true;
+        }
+      }, true);
+      if (typeof window.WebSocket !== 'undefined') {
+        const OrigWebSocket = window.WebSocket;
+        window.WebSocket = function(url, protocols) {
+          const ws = protocols !== undefined ? new OrigWebSocket(url, protocols) : new OrigWebSocket(url);
+          ws.addEventListener('error', function(err) {
+            err.stopImmediatePropagation?.();
+          });
+          return ws;
+        };
+        window.WebSocket.prototype = OrigWebSocket.prototype;
+      }
+
+      // Invisible Built-in AdBlock & Anti-Popup Extension Engine (Zero UI footprint)
+      (function() {
+        try {
+          const currentHost = location.host;
+          const noop = function() { return null; };
+          
+          // 1. Override window.open across window and prototypes (Permit Google/Firebase Auth)
+          const originalOpen = window.open;
+          window.open = function(url, target, features) {
+            const str = String(url || '');
+            const targetName = String(target || '');
+            // Allow Firebase Google Auth popups (Firebase calls window.open('', 'firebase:auth:...'))
+            if (
+              !url ||
+              url === '' ||
+              url === 'about:blank' ||
+              targetName.toLowerCase().includes('firebase') ||
+              str.includes('accounts.google.com') ||
+              str.includes('firebaseapp.com') ||
+              str.includes('/__/auth') ||
+              str.includes('google.com/recaptcha') ||
+              str.includes(location.host) ||
+              str.startsWith('/') ||
+              str.includes('/api/download')
+            ) {
+              return originalOpen.apply(window, arguments);
+            }
+            return null; // Hard-block all rogue ad popups and new tabs
+          };
+          if (window.Window && window.Window.prototype) {
+            try { window.Window.prototype.open = window.open; } catch(e) {}
+          }
+
+          // 2. Capture-phase blocker for any external redirect link or synthetic click
+          document.addEventListener('click', function(e) {
+            let el = e.target;
+            while (el && el !== document.documentElement) {
+              if (el.tagName === 'A') {
+                const href = el.getAttribute('href') || el.href || '';
+                if (href && (href.startsWith('http://') || href.startsWith('https://')) && !href.includes(currentHost) && !href.includes('/api/download')) {
+                  e.preventDefault();
+                  e.stopImmediatePropagation();
+                  return false;
+                }
+              }
+              el = el.parentElement;
+            }
+          }, true);
+        } catch(e) {}
+      })();
+    </script>
   
     <link rel="stylesheet" href="./assets/bundle.css" />
+    <script type="importmap">{"imports":{"firebase":"https://esm.sh/firebase@13.1.0?external=react,react-dom","firebase/":"https://esm.sh/firebase@13.1.0/","virtual:pwa-register":"https://esm.sh/virtual:pwa-register?external=react,react-dom","virtual:pwa-register/":"https://esm.sh/virtual:pwa-register/"}}</script>
   </head>
-  <body class="bg-[#060911] text-slate-100 antialiased">
+  <body class="bg-[#070709] text-white min-h-screen antialiased select-none overflow-x-hidden selection:bg-[#E50914] selection:text-white">
     <div id="root"></div>
     
   
     <script type="module" src="./assets/bundle.js"></script>
   </body>
 </html>
-

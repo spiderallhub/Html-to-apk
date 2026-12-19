@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spider Streaming India – Watch TV Shows Online, Watch Movies Online</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Bebas Neue', 'sans-serif'],
+                    },
+                    colors: {
+                        netflixRed: '#E50914',
+                        netflixRedHover: '#C11119',
+                        netflixDark: '#141414',
+                        netflixCard: '#181818',
+                        netflixGray: '#2F2F2F',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #09090b;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Hide scrollbars cleanly */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Top 10 Outlined Rank Numeral */
+        .top10-rank-num {
+            font-family: 'Inter', sans-serif;
+            font-weight: 900;
+            line-height: 0.78;
+            color: #09090b;
+            -webkit-text-stroke: 3.5px #595959;
+            text-shadow: 0 8px 24px rgba(0, 0, 0, 0.9);
+            user-select: none;
+        }
+        @media (min-width: 768px) {
+            .top10-rank-num { -webkit-text-stroke: 4.5px #666666; }
+        }
+
+        /* Browse Card Hover Lift */
+        .media-card {
+            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), z-index 0s;
+        }
+        .media-card:hover {
+            transform: scale(1.04);
+            z-index: 25;
+        }
+
+        /* Strict Single-View Visibility Isolation */
+        .view-section {
+            display: none !important;
+        }
+        .view-section.active {
+            display: block !important;
+        }
+        #tab-profile.view-section.active {
+            display: flex !important;
+        }
+    </style>
+</head>
+<body class="bg-[#09090b] text-white antialiased selection:bg-netflixRed selection:text-white pb-24">
+
+    <!-- ========================================================================================= -->
+    <!-- PERSISTENT TOP HEADER                                                                     -->
+    <!-- ========================================================================================= -->
+    <header id="app-navbar" class="fixed top-0 left-0 right-0 z-40 transition-colors duration-300 bg-gradient-to-b from-black/95 via-black/75 to-transparent">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 md:px-12 h-16 sm:h-[68px] flex items-center justify-between gap-4">
+            <button type="button" id="brand-logo-btn" class="focus:outline-none flex items-center" aria-label="Spider Streaming Home">
+                <svg class="w-40 sm:w-48 h-auto" viewBox="0 0 340 44" fill="none">
+                    <circle cx="20" cy="22" r="14" stroke="#E50914" stroke-width="1.6" stroke-opacity="0.85"/>
+                    <circle cx="20" cy="22" r="8" stroke="#E50914" stroke-width="1.2" stroke-opacity="0.55"/>
+                    <path d="M20 6V38M4 22H36M9 11L31 33M31 11L9 33" stroke="#E50914" stroke-width="1.4" stroke-linecap="round"/>
+                    <circle cx="20" cy="22" r="3" fill="#E50914"/>
+                    <text x="44" y="31" fill="#E50914" font-family="'Bebas Neue', sans-serif" font-size="31" letter-spacing="2.2">SPIDER STREAMING</text>
+                </svg>
+            </button>
+
+            <div class="flex items-center gap-2.5">
+                <span id="header-account-pill" class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-neutral-200">
+                    Guest Mode
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================================================================= -->
+    <!-- TAB 1: HOME VIEW (BILLBOARD + CATEGORY CHIPS + TOP 10 + RICH POSTER CAROUSELS)            -->
+    <!-- ========================================================================================= -->
+    <main id="tab-home" class="view-section active min-h-screen">
+        <!-- Featured Billboard Hero -->
+        <section id="billboard-section" class="relative w-full h-[74vh] sm:h-[82vh] overflow-hidden flex items-end pb-16 sm:pb-24">
+            <div id="billboard-backdrop" class="absolute inset-0 transition-all duration-700"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-[#09090b] via-[#09090b]/70 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#09090b] via-transparent to-black/45"></div>
+
+            <div class="relative z-10 max-w-[1440px] w-full mx-auto px-4 sm:px-8 md:px-12 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+                <div class="max-w-xl">
+                    <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-netflixRed/20 border border-netflixRed/40 mb-3">
+                        <span class="w-2 h-2 rounded-full bg-netflixRed animate-pulse"></span>
+                        <span id="billboard-badge" class="text-[11px] font-extrabold tracking-widest uppercase text-red-200">SPIDER ORIGINAL SERIES</span>
+                    </div>
+
+                    <h1 id="billboard-title" class="font-display text-5xl sm:text-7xl tracking-wide text-white leading-none drop-shadow-xl">
+                        STRANGER THINGS
+                    </h1>
+
+                    <div id="billboard-meta" class="mt-2.5 flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold text-neutral-200">
+                        <span class="text-[#46d369]">99% Match</span>
+                        <span>•</span>
+                        <span>2026</span>
+                        <span>•</span>
+                        <span class="px-1.5 py-0.5 border border-neutral-500 rounded text-xs">U/A 16+</span>
+                        <span>•</span>
+                        <span>5 Seasons</span>
+                    </div>
+
+                    <p id="billboard-desc" class="mt-3 text-sm sm:text-base text-neutral-200 line-clamp-3 leading-relaxed drop-shadow">
+                        As the Upside Down bleeds into Hawkins, Eleven and her friends face their deadliest reckoning to seal the rift forever.
+                    </p>
+
+                    <div class="mt-5 flex flex-wrap items-center gap-3">
+                        <button id="billboard-play-btn" type="button" class="px-6 sm:px-7 py-2.5 bg-white hover:bg-neutral-200 active:scale-95 text-black font-bold text-sm sm:text-base rounded-lg flex items-center gap-2 transition shadow-lg">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            <span>Play Now</span>
+                        </button>
+                        <button id="billboard-save-btn" type="button" class="px-5 py-2.5 bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white font-bold text-sm sm:text-base rounded-lg flex items-center gap-2 transition border border-white/15">
+                            <span id="billboard-save-icon">♡</span>
+                            <span id="billboard-save-text">Save</span>
+                        </button>
+                        <button id="billboard-info-btn" type="button" class="px-5 py-2.5 bg-neutral-900/80 hover:bg-neutral-800 text-white font-semibold text-sm sm:text-base rounded-lg flex items-center gap-2 transition border border-white/10">
+                            <span>ⓘ More Info</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Billboard Slide Dots -->
+                <div id="billboard-dots" class="flex items-center gap-2 self-start sm:self-end"></div>
+            </div>
+        </section>
+
+        <!-- Category Filter Chips -->
+        <div id="home-filter-bar" class="relative z-20 max-w-[1440px] mx-auto px-4 sm:px-8 md:px-12 -mt-6 sm:-mt-8 mb-6">
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 text-xs sm:text-sm">
+                <button type="button" data-cat="all" class="home-cat-btn px-4 py-1.5 rounded-full bg-white text-black font-bold whitespace-nowrap transition">All</button>
+                <button type="button" data-cat="series" class="home-cat-btn px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-neutral-200 font-medium whitespace-nowrap transition">TV Shows</button>
+                <button type="button" data-cat="movie" class="home-cat-btn px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-neutral-200 font-medium whitespace-nowrap transition">Movies</button>
+                <button type="button" data-cat="new" class="home-cat-btn px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-neutral-200 font-medium whitespace-nowrap transition">New &amp; Trending</button>
+            </div>
+        </div>
+
+        <!-- Home Carousels / Filtered Grid -->
+        <div id="home-content-area" class="relative z-20 space-y-9 max-w-[1440px] mx-auto px-4 sm:px-8 md:px-12"></div>
+    </main>
+
+    <!-- ========================================================================================= -->
+    <!-- TAB 2: SEARCH VIEW (LIVE SEARCH + GENRE FILTER CHIPS + RICH POSTER GRID)                  -->
+    <!-- ========================================================================================= -->
+    <section id="tab-search" class="view-section min-h-screen pt-20 sm:pt-24 max-w-[1440px] mx-auto px-4 sm:px-8 md:px-12">
+        <div class="max-w-2xl mx-auto">
+            <h1 class="text-xl sm:text-2xl font-extrabold text-white mb-3">Search Spider Streaming</h1>
+            <div class="relative flex items-center bg-neutral-900 border border-neutral-800 focus-within:border-white rounded-xl px-4 h-12 sm:h-13 transition">
+                <svg class="w-5 h-5 text-neutral-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+                </svg>
+                <input id="dedicated-search-input" type="text" placeholder="Search titles, actors, or genres..." class="w-full bg-transparent text-white text-sm sm:text-base px-3 focus:outline-none placeholder-neutral-500"/>
+                <button id="dedicated-search-clear" type="button" aria-label="Clear search" class="hidden text-neutral-400 hover:text-white text-sm font-bold px-2">✕</button>
+            </div>
+
+            <!-- Genre Filter Chips -->
+            <div id="search-genre-chips" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-4 text-xs sm:text-sm">
+                <button data-sgenre="all" class="search-genre-chip px-3.5 py-1.5 rounded-full bg-netflixRed text-white font-semibold whitespace-nowrap">All Genres</button>
+                <button data-sgenre="Action" class="search-genre-chip px-3.5 py-1.5 rounded-full bg-neutral-900 hover:bg-neutral-800 text-neutral-300 whitespace-nowrap">Action</button>
+                <button data-sgenre="Sci-Fi" class="search-genre-chip px-3.5 py-1.5 rounded-full bg-neutral-900 hover:bg-neutral-800 text-neutral-300 whitespace-nowrap">Sci-Fi</button>
+                <button data-sgenre="Drama" class="search-genre-chip px-3.5 py-1.5 rounded-full bg-neutral-900 hover:bg-neutral-800 text-neutral-300 whitespace-nowrap">Drama</button>
+                <button data-sgenre="Thriller" class="search-genre-chip px-3.5 py-1.5 rounded-full bg-neutral-900 hover:bg-neutral-800 text-neutral-300 whitespace-nowrap">Thriller</button>
+                <button data-sgenre="Crime" class="search-genre-chip px-3.5 py-1.5 rounded-full bg-neutral-900 hover:bg-neutral-800 text-neutral-300 whitespace-nowrap">Crime</button>
+                <button data-sgenre="Comedy" class="search-genre-chip px-3.5 py-1.5 rounded-full bg-neutral-900 hover:bg-neutral-800 text-neutral-300 whitespace-nowrap">Comedy</button>
+            </div>
+        </div>
+
+        <p id="search-status-text" class="text-xs sm:text-sm text-neutral-400 mb-4">Showing all titles</p>
+        <div id="search-results-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5"></div>
+    </section>
+
+    <!-- ========================================================================================= -->
+    <!-- TAB 3: SAVED VIEW (WATCHLIST WITH COUNT & EMPTY STATE)                                    -->
+    <!-- ========================================================================================= -->
+    <section id="tab-saved" class="view-section min-h-screen pt-20 sm:pt-24 max-w-[1440px] mx-auto px-4 sm:px-8 md:px-12">
+        <div class="flex items-center justify-between mb-6">
+            <div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-white">Saved &amp; Liked</h1>
+                <p id="saved-subtitle" class="text-xs sm:text-sm text-neutral-400 mt-1">Your personal Spider Streaming watchlist</p>
+            </div>
+            <span id="saved-total-pill" class="px-3 py-1 rounded-full bg-netflixRed/20 border border-netflixRed/40 text-xs font-bold text-red-200">0 Titles</span>
+        </div>
+
+        <div id="saved-results-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5"></div>
+    </section>
+
+    <!-- ========================================================================================= -->
+    <!-- TAB 4: PROFILE VIEW (SIGN IN / SIGN UP + DEMO LOGIN + ACCOUNT SUMMARY)                    -->
+    <!-- ========================================================================================= -->
+    <section id="tab-profile" class="view-section min-h-screen pt-20 sm:pt-24 max-w-[1440px] mx-auto px-4 sm:px-8 items-center justify-center">
+        <!-- Logged Out: Sign In / Sign Up Card -->
+        <div id="profile-auth-card" class="w-full max-w-md bg-[#121215] border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl">
+            <div class="text-center mb-6">
+                <h1 id="auth-heading" class="text-2xl font-extrabold text-white">Sign In</h1>
+                <p id="auth-subheading" class="text-xs sm:text-sm text-neutral-400 mt-1">Sign in to sync your saved watchlist and continue watching</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1 bg-neutral-900 p-1 rounded-lg mb-6 text-xs sm:text-sm font-semibold">
+                <button type="button" id="mode-login-tab" class="py-2 rounded-md bg-netflixRed text-white transition">Sign In</button>
+                <button type="button" id="mode-signup-tab" class="py-2 rounded-md text-neutral-400 hover:text-white transition">Sign Up</button>
+            </div>
+
+            <form id="profile-auth-form" novalidate class="space-y-4">
+                <div id="signup-name-field" class="hidden">
+                    <label class="block text-xs font-medium text-neutral-400 mb-1">Full Name</label>
+                    <input id="profile-fullname-input" type="text" placeholder="e.g. Aarav Sharma" class="w-full h-11 px-4 bg-neutral-900 border border-neutral-800 rounded-lg text-white text-sm focus:outline-none focus:border-white"/>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-neutral-400 mb-1">Email Address</label>
+                    <input id="profile-email-input" type="email" placeholder="you@example.com" required class="w-full h-11 px-4 bg-neutral-900 border border-neutral-800 rounded-lg text-white text-sm focus:outline-none focus:border-white"/>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-neutral-400 mb-1">Password</label>
+                    <input id="profile-pass-input" type="password" placeholder="Minimum 4 characters" required class="w-full h-11 px-4 bg-neutral-900 border border-neutral-800 rounded-lg text-white text-sm focus:outline-none focus:border-white"/>
+                </div>
+
+                <div id="profile-auth-msg" class="text-xs text-[#eb3942] hidden"></div>
+
+                <button type="submit" id="profile-auth-submit" class="w-full h-11 bg-netflixRed hover:bg-netflixRedHover active:scale-[0.99] text-white font-bold text-sm rounded-lg transition">
+                    Sign In
+                </button>
+
+                <button type="button" id="demo-signin-btn" class="w-full h-11 bg-neutral-900 hover:bg-neutral-800 text-neutral-200 font-semibold text-sm rounded-lg border border-white/10 transition">
+                    Instant Demo Sign In
+                </button>
+            </form>
+        </div>
+
+        <!-- Logged In: Account Summary Card -->
+        <div id="profile-loggedin-card" class="hidden w-full max-w-md bg-[#121215] border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl text-center">
+            <div id="loggedin-avatar-circle" class="w-16 h-16 mx-auto rounded-full bg-netflixRed flex items-center justify-center text-2xl font-extrabold text-white mb-3 shadow-lg">
+                U
+            </div>
+            <h2 id="loggedin-user-name" class="text-xl font-bold text-white">User</h2>
+            <p id="loggedin-user-email" class="text-xs sm:text-sm text-neutral-400 mt-0.5">user@example.com</p>
+
+            <div class="mt-5 grid grid-cols-2 gap-3 text-left">
+                <div class="p-3.5 rounded-xl bg-neutral-900/90 border border-white/10">
+                    <p class="text-[11px] uppercase tracking-wider text-neutral-400">Plan</p>
+                    <p class="text-sm font-bold text-white mt-0.5">4K Ultra HD</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-neutral-900/90 border border-white/10">
+                    <p class="text-[11px] uppercase tracking-wider text-neutral-400">Saved Titles</p>
+                    <p class="text-sm font-bold text-white mt-0.5"><span id="loggedin-saved-count">0</span> in Watchlist</p>
+                </div>
+            </div>
+
+            <button type="button" id="profile-logout-btn" class="mt-6 w-full h-11 bg-neutral-900 hover:bg-netflixRed text-white text-sm font-semibold rounded-lg border border-white/10 transition">
+                Sign Out
+            </button>
+        </div>
+    </section>
+
+    <!-- ========================================================================================= -->
+    <!-- BOTTOM 4-ICON NAVIGATION BAR (HOME, SEARCH, SAVED, PROFILE)                               -->
+    <!-- ========================================================================================= -->
+    <nav aria-label="Bottom Navigation" class="fixed bottom-0 left-0 right-0 md:bottom-4 md:left-1/2 md:-translate-x-1/2 md:w-[440px] z-50 bg-[#0d0d10]/95 backdrop-blur-xl border-t md:border border-white/10 md:rounded-2xl shadow-2xl">
+        <div class="grid grid-cols-4 h-16 items-center">
+            <button type="button" data-nav="home" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 h-full text-netflixRed transition">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M11.47 3.84a.75.75 0 011.06 0l8.69 8.69a.75.75 0 101.06-1.06l-8.689-8.69a2.25 2.25 0 00-3.182 0l-8.69 8.69a.75.75 0 001.061 1.06l8.69-8.69z"/>
+                    <path d="M12 5.432l8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 01-.75-.75v-4.5a.75.75 0 00-.75-.75h-3a.75.75 0 00-.75.75V21a.75.75 0 01-.75.75H5.625a1.875 1.875 0 01-1.875-1.875v-6.198a2.29 2.29 0 00.091-.086L12 5.43z"/>
+                </svg>
+                <span class="text-[11px] font-semibold">Home</span>
+            </button>
+
+            <button type="button" data-nav="search" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 h-full text-neutral-400 hover:text-white transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+                </svg>
+                <span class="text-[11px] font-medium">Search</span>
+            </button>
+
+            <button type="button" data-nav="saved" class="bottom-nav-btn relative flex flex-col items-center justify-center gap-1 h-full text-neutral-400 hover:text-white transition">
+                <div class="relative">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0112 5.052 5.5 5.5 0 0116.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001a.752.752 0 01-.704 0l-.003-.001z"/>
+                    </svg>
+                    <span id="bottom-saved-badge" class="hidden absolute -top-1.5 -right-2.5 min-w-[15px] h-[15px] px-1 rounded-full bg-netflixRed text-white text-[9px] font-bold flex items-center justify-center">0</span>
+                </div>
+                <span class="text-[11px] font-medium">Saved</span>
+            </button>
+
+            <button type="button" data-nav="profile" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 h-full text-neutral-400 hover:text-white transition">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path fill-rule="evenodd" d="M7.5 6a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM3.751 20.105a8.25 8.25 0 0116.498 0 .75.75 0 01-.437.695A18.683 18.683 0 0112 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 01-.437-.695z" clip-rule="evenodd"/>
+                </svg>
+                <span class="text-[11px] font-medium">Profile</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ========================================================================================= -->
+    <!-- RICH TITLE DETAIL MODAL (BANNER + SYNOPSIS + CAST + EPISODES + MORE LIKE THIS)            -->
+    <!-- ========================================================================================= -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-start justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="relative w-full max-w-3xl bg-[#121215] border border-white/10 rounded-2xl overflow-hidden shadow-2xl my-8">
+            <button id="close-detail-modal-btn" aria-label="Close modal" class="absolute top-3.5 right-3.5 z-30 w-9 h-9 rounded-full bg-black/75 hover:bg-neutral-800 text-white flex items-center justify-center border border-white/15">✕</button>
+
+            <!-- Hero Banner -->
+            <div id="detail-banner" class="relative h-60 sm:h-80 w-full overflow-hidden"></div>
+
+            <div class="p-5 sm:p-8 -mt-12 relative z-10">
+                <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold">
+                    <span id="detail-match" class="text-[#46d369]">99% Match</span>
+                    <span class="text-neutral-500">•</span>
+                    <span id="detail-year" class="text-neutral-300">2026</span>
+                    <span class="text-neutral-500">•</span>
+                    <span id="detail-rating" class="px-1.5 py-0.5 border border-neutral-600 rounded text-xs text-neutral-300">U/A 16+</span>
+                    <span class="text-neutral-500">•</span>
+                    <span id="detail-duration" class="text-neutral-300">5 Seasons</span>
+                    <span class="px-1.5 py-0.5 bg-white/10 rounded text-[11px] text-neutral-200">4K HDR</span>
+                </div>
+
+                <h2 id="detail-title" class="text-2xl sm:text-4xl font-extrabold text-white mt-2">Title</h2>
+                <p id="detail-subtitle" class="text-xs font-semibold uppercase tracking-widest text-neutral-400 mt-0.5">Subtitle</p>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap items-center gap-3 mt-4">
+                    <button id="detail-play-btn" type="button" class="px-6 py-2.5 bg-white hover:bg-neutral-200 active:scale-95 text-black font-bold text-sm rounded-lg flex items-center gap-2 transition">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        <span>Play</span>
+                    </button>
+                    <button id="detail-mylist-btn" type="button" class="px-5 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-white text-sm font-bold transition">
+                        ♡ Save to Watchlist
+                    </button>
+                </div>
+
+                <!-- Synopsis & Cast/Genres Grid -->
+                <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="md:col-span-2">
+                        <p id="detail-synopsis" class="text-sm sm:text-base text-neutral-200 leading-relaxed">
+                            Synopsis goes here.
+                        </p>
+                    </div>
+                    <div class="space-y-2 text-xs sm:text-sm">
+                        <p><span class="text-neutral-400">Cast: </span><span id="detail-cast" class="text-neutral-200">Cast list</span></p>
+                        <p><span class="text-neutral-400">Genres: </span><span id="detail-genres" class="text-neutral-200">Genres</span></p>
+                        <p><span class="text-neutral-400">This title is: </span><span id="detail-vibe" class="text-neutral-200">Vibe</span></p>
+                    </div>
+                </div>
+
+                <!-- Episodes Section (for Series) -->
+                <div id="detail-episodes-section" class="mt-7 pt-6 border-t border-white/10">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-base sm:text-lg font-bold text-white">Episodes</h3>
+                        <span class="text-xs font-semibold text-neutral-400">Season 1</span>
+                    </div>
+                    <div id="detail-episodes-list" class="space-y-2.5"></div>
+                </div>
+
+                <!-- More Like This Section -->
+                <div class="mt-7 pt-6 border-t border-white/10">
+                    <h3 class="text-base sm:text-lg font-bold text-white mb-3">More Like This</h3>
+                    <div id="detail-more-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================================================= -->
+    <!-- FULL-SCREEN INTERACTIVE VIDEO PLAYER                                                      -->
+    <!-- ========================================================================================= -->
+    <div id="view-player" class="fixed inset-0 z-[70] hidden bg-black flex flex-col justify-between select-none">
+        <canvas id="player-canvas" class="absolute inset-0 w-full h-full block"></canvas>
+
+        <!-- Top Bar -->
+        <div class="relative z-20 flex items-center justify-between p-4 sm:p-6 bg-gradient-to-b from-black/85 to-transparent">
+            <button id="player-back-btn" type="button" aria-label="Back" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
+            </button>
+            <div class="text-center px-3">
+                <p id="player-now-playing-title" class="font-bold text-sm sm:text-lg text-white truncate">Stranger Things</p>
+                <p id="player-now-playing-sub" class="text-[11px] sm:text-xs text-neutral-300">S1:E1 • Chapter One: The Red Rift</p>
+            </div>
+            <div class="w-10"></div>
+        </div>
+
+        <!-- Center Tap Area & Subtitles -->
+        <div id="player-center-tap" class="relative z-10 flex-1 flex flex-col items-center justify-between py-6 cursor-pointer">
+            <div></div>
+            <div id="player-paused-badge" class="hidden w-16 h-16 rounded-full bg-black/75 border border-white/25 flex items-center justify-center text-white shadow-2xl">
+                <svg class="w-8 h-8 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <div id="player-subtitle-box" class="px-4 py-1.5 rounded-lg bg-black/70 text-white text-xs sm:text-base font-medium max-w-xl text-center mx-4">
+                [Atmospheric synth score intensifies]
+            </div>
+        </div>
+
+        <!-- Skip Intro Floating Button -->
+        <div class="relative z-20 px-4 sm:px-6 flex justify-end">
+            <button id="player-skip-intro-btn" type="button" class="px-4 py-2 bg-white/90 hover:bg-white text-black font-bold text-xs sm:text-sm rounded-lg shadow-lg transition">
+                Skip Intro ⏭
+            </button>
+        </div>
+
+        <!-- Bottom Controls -->
+        <div class="relative z-20 p-4 sm:p-6 pt-4 bg-gradient-to-t from-black/95 via-black/75 to-transparent space-y-3">
+            <div class="flex items-center gap-3">
+                <input id="player-scrubber" type="range" min="0" max="180" value="0" class="flex-1 accent-netflixRed cursor-pointer"/>
+                <span id="player-time-display" class="text-xs font-mono text-neutral-300 w-24 text-right">00:00 / 03:00</span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-4">
+                    <button id="player-playpause-btn" type="button" aria-label="Play or Pause" class="text-white hover:scale-110 transition">
+                        <svg id="icon-pause" class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                        <svg id="icon-play" class="w-7 h-7 fill-current hidden" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </button>
+                    <button id="player-rew-btn" type="button" class="text-white hover:text-neutral-300 text-xs font-bold">-10s</button>
+                    <button id="player-fwd-btn" type="button" class="text-white hover:text-neutral-300 text-xs font-bold">+10s</button>
+                    <button id="player-mute-btn" type="button" class="text-white hover:text-neutral-300 text-xs font-semibold px-2 py-1 rounded bg-white/10">🔊 Sound On</button>
+                </div>
+
+                <div class="flex items-center gap-2.5 text-xs">
+                    <select id="player-speed-select" aria-label="Speed" class="bg-neutral-900/90 border border-white/15 text-white px-2.5 py-1.5 rounded-lg focus:outline-none">
+                        <option value="1">1.0x</option>
+                        <option value="1.25">1.25x</option>
+                        <option value="1.5">1.5x</option>
+                        <option value="2">2.0x</option>
+                    </select>
+
+                    <select id="player-lang-track" aria-label="Audio and Subtitles" class="bg-neutral-900/90 border border-white/15 text-white px-2.5 py-1.5 rounded-lg focus:outline-none">
+                        <option value="en">English (CC)</option>
+                        <option value="hi">हिन्दी (CC)</option>
+                        <option value="ta">தமிழ் (CC)</option>
+                        <option value="te">తెలుగు (CC)</option>
+                    </select>
+
+                    <button id="player-fullscreen-btn" type="button" aria-label="Fullscreen" class="text-white hover:scale-110 transition p-1.5">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================================================= -->
+    <!-- JAVASCRIPT: COMPLETE CATALOG, STATE & INTERACTIVE RENDERING                               -->
+    <!-- ========================================================================================= -->
+    <script>
+        // ==================== 1. FULL CATALOG DATABASE (14 TITLES) ====================
+        const CATALOG = [
+            {
+                id: "stranger-things",
+                rank: 1,
+                title: "STRANGER THINGS",
+                subtitle: "THE LAST RIFT",
+                type: "series",
+                isNew: true,
+                kidsSafe: false,
+                year: 2026,
+                match: "99% Match",
+                rating: "U/A 16+",
+                duration: "5 Seasons",
+                genres: ["Sci-Fi", "Horror", "Thriller"],
+                cast: "Millie Bobby Brown, Finn Wolfhard, Winona Ryder, David Harbour",
+                vibe: "Ominous, 80s Nostalgia, Mind-Bending",
+                synopsis: "As the Upside Down bleeds into Hawkins, Eleven and her friends face their deadliest reckoning to seal the rift forever.",
+                palette: ["#E50914", "#4A0404", "#09090B"],
+                accent: "#FF2A38",
+                symbol: "rift",
+                episodes: [
+                    { num: 1, title: "Chapter One: The Red Rift", dur: "58m", desc: "A seismic tremor splits Hawkins Lab open while Eleven senses a familiar presence." },
+                    { num: 2, title: "Chapter Two: Echoes of 1983", dur: "64m", desc: "Dustin and Steve decode a Soviet radio signal echoing from beneath the town." },
+                    { num: 3, title: "Chapter Three: The Shadow Gate", dur: "71m", desc: "Hopper leads an expedition into the dark dimension to rescue a missing ally." }
+                ]
+            },
+            {
+                id: "kalki-2898",
+                rank: 2,
+                title: "KALKI: 2898 AD",
+                subtitle: "THE FINAL DAWN",
+                type: "movie",
+                isNew: true,
+                kidsSafe: true,
+                year: 2026,
+                match: "99% Match",
+                rating: "U/A 13+",
+                duration: "2h 58m",
+                genres: ["Sci-Fi", "Action", "Adventure"],
+                cast: "Prabhas, Amitabh Bachchan, Deepika Padukone, Kamal Haasan",
+                vibe: "Epic, Mythological, Visually Stunning",
+                synopsis: "In a dystopian future where the last city on Earth teeters on collapse, a bounty hunter and an ancient protector unite to safeguard an unborn destiny.",
+                palette: ["#FF6B00", "#1A0B2E", "#09040E"],
+                accent: "#FF9E00",
+                symbol: "chakra"
+            },
+            {
+                id: "sacred-games",
+                rank: 3,
+                title: "SACRED GAMES",
+                subtitle: "ASHWATHAMA RISES",
+                type: "series",
+                isNew: false,
+                kidsSafe: false,
+                year: 2025,
+                match: "98% Match",
+                rating: "A",
+                duration: "3 Seasons",
+                genres: ["Crime", "Thriller", "Drama"],
+                cast: "Saif Ali Khan, Nawazuddin Siddiqui, Pankaj Tripathi",
+                vibe: "Gritty, Suspenseful, Dark",
+                synopsis: "A link in their pasts leads an honest Mumbai cop to a fugitive gang boss, whose cryptic warning spurs the officer on a quest to save the city.",
+                palette: ["#D97706", "#451A03", "#0C0A09"],
+                accent: "#FBBF24",
+                symbol: "mandala",
+                episodes: [
+                    { num: 1, title: "Aham Brahmasmi", dur: "52m", desc: "Sartaj receives an anonymous phone call from Ganesh Gaitonde with a 25-day countdown." },
+                    { num: 2, title: "Halahala", dur: "49m", desc: "Flashbacks reveal Gaitonde's rise in 1990s Bombay as Sartaj follows a bloody trail." },
+                    { num: 3, title: "Atapi Vatapi", dur: "55m", desc: "RAW agents intervene as the conspiracy reaches the highest corridors of power." }
+                ]
+            },
+            {
+                id: "rrr-rise",
+                rank: 4,
+                title: "RRR",
+                subtitle: "RISE ROAR REVOLT",
+                type: "movie",
+                isNew: false,
+                kidsSafe: true,
+                year: 2024,
+                match: "99% Match",
+                rating: "U/A 13+",
+                duration: "3h 02m",
+                genres: ["Action", "Drama"],
+                cast: "N.T. Rama Rao Jr., Ram Charan, Ajay Devgn, Alia Bhatt",
+                vibe: "Adrenaline-Fueled, Heroic, Emotional",
+                synopsis: "A fearless warrior on a perilous mission comes face to face with a steely cop serving British forces in this epic saga set in pre-independent India.",
+                palette: ["#EA580C", "#1E3A8A", "#090D16"],
+                accent: "#38BDF8",
+                symbol: "firewater"
+            },
+            {
+                id: "money-heist",
+                rank: 5,
+                title: "MONEY HEIST",
+                subtitle: "LA CASA DE PAPEL",
+                type: "series",
+                isNew: false,
+                kidsSafe: false,
+                year: 2025,
+                match: "97% Match",
+                rating: "A",
+                duration: "5 Parts",
+                genres: ["Crime", "Action", "Thriller"],
+                cast: "Úrsula Corberó, Álvaro Morte, Itziar Ituño, Pedro Alonso",
+                vibe: "Clever, High-Stakes, Stylish",
+                synopsis: "Eight thieves take hostages and lock themselves in the Royal Mint of Spain as a criminal mastermind manipulates the police to carry out his plan.",
+                palette: ["#DC2626", "#1F2937", "#030712"],
+                accent: "#F87171",
+                symbol: "mask",
+                episodes: [
+                    { num: 1, title: "Do as Planned", dur: "48m", desc: "The Professor recruits eight specialists to print 2.4 billion euros without shedding blood." },
+                    { num: 2, title: "Lethal Negligence", dur: "45m", desc: "Hostage negotiations begin while Tokyo disobeys a crucial protocol." },
+                    { num: 3, title: "Misfire", dur: "50m", desc: "Police surround the Mint as the crew races to dig their escape tunnel." }
+                ]
+            },
+            {
+                id: "heeramandi",
+                rank: 6,
+                title: "HEERAMANDI",
+                subtitle: "THE DIAMOND BAZAAR",
+                type: "series",
+                isNew: true,
+                kidsSafe: false,
+                year: 2026,
+                match: "96% Match",
+                rating: "U/A 16+",
+                duration: "2 Seasons",
+                genres: ["Drama"],
+                cast: "Manisha Koirala, Sonakshi Sinha, Aditi Rao Hydari, Richa Chadha",
+                vibe: "Opulent, Dramatic, Emotional",
+                synopsis: "Amidst the fire of India's freedom struggle, courtesans of Lahore navigate betrayal, forbidden love, and royal power games.",
+                palette: ["#B5179E", "#3C096C", "#10002B"],
+                accent: "#F72585",
+                symbol: "crown",
+                episodes: [
+                    { num: 1, title: "Mallikajaan: Queen of Shahi Mahal", dur: "62m", desc: "Fareedan returns to Lahore to challenge Mallikajaan's undisputed reign." },
+                    { num: 2, title: "Echoes of Revolution", dur: "59m", desc: "Alamzeb falls for a nobleman secretly funding the independence movement." }
+                ]
+            },
+            {
+                id: "dark-cycle",
+                rank: 7,
+                title: "DARK",
+                subtitle: "THE END IS THE BEGINNING",
+                type: "series",
+                isNew: false,
+                kidsSafe: false,
+                year: 2024,
+                match: "99% Match",
+                rating: "U/A 16+",
+                duration: "3 Seasons",
+                genres: ["Sci-Fi", "Thriller", "Drama"],
+                cast: "Louis Hofmann, Lisa Vicari, Andreas Pietschmann",
+                vibe: "Mind-Bending, Atmospheric, Complex",
+                synopsis: "A missing child sets four families on a frantic hunt for answers as they unearth a mind-bending mystery that spans three generations.",
+                palette: ["#0F766E", "#1E293B", "#020617"],
+                accent: "#2DD4BF",
+                symbol: "triquetra",
+                episodes: [
+                    { num: 1, title: "Secrets", dur: "51m", desc: "In 2019, a local boy's disappearance stokes fear in the quiet town of Winden." },
+                    { num: 2, title: "Lies", dur: "44m", desc: "Jonas discovers a mysterious map leading deep into the Winden caves." }
+                ]
+            },
+            {
+                id: "squid-game",
+                rank: 8,
+                title: "SQUID GAME",
+                subtitle: "FINAL ARENA",
+                type: "series",
+                isNew: true,
+                kidsSafe: false,
+                year: 2026,
+                match: "98% Match",
+                rating: "A",
+                duration: "3 Seasons",
+                genres: ["Thriller", "Action", "Drama"],
+                cast: "Lee Jung-jae, Lee Byung-hun, Wi Ha-joon",
+                vibe: "Tense, Shocking, Survival",
+                synopsis: "Armed with the truth behind the masked VIPs, Player 456 re-enters the deadly arena to dismantle the games from within.",
+                palette: ["#FF006E", "#006D77", "#071013"],
+                accent: "#FF4D94",
+                symbol: "shapes",
+                episodes: [
+                    { num: 1, title: "Bread and Lottery", dur: "56m", desc: "Gi-hun tracks down the Recruiter across Seoul's subway stations." },
+                    { num: 2, title: "Halloween Party", dur: "53m", desc: "A daring infiltration puts Jun-ho and Gi-hun back on the island's radar." }
+                ]
+            },
+            {
+                id: "panchayat-phulera",
+                rank: 9,
+                title: "PANCHAYAT",
+                subtitle: "PHULERA DIARIES",
+                type: "series",
+                isNew: true,
+                kidsSafe: true,
+                year: 2026,
+                match: "98% Match",
+                rating: "U/A 13+",
+                duration: "4 Seasons",
+                genres: ["Comedy", "Drama"],
+                cast: "Jitendra Kumar, Neena Gupta, Raghubir Yadav, Faisal Malik",
+                vibe: "Heartwarming, Witty, Slice of Life",
+                synopsis: "An engineering graduate reluctantly takes a job as a Panchayat secretary in a remote Uttar Pradesh village and discovers unexpected friendships.",
+                palette: ["#2D6A4F", "#1B4332", "#081C15"],
+                accent: "#74C69D",
+                symbol: "chakra",
+                episodes: [
+                    { num: 1, title: "Gram Panchayat Phulera", dur: "36m", desc: "Abhishek arrives in Phulera expecting a modern office, only to find a locked room." },
+                    { num: 2, title: "Bhootha Ped", dur: "34m", desc: "A solar light installation sparks hilarious superstition in the village." }
+                ]
+            },
+            {
+                id: "jawan-extended",
+                rank: 10,
+                title: "JAWAN",
+                subtitle: "EXTENDED CUT",
+                type: "movie",
+                isNew: false,
+                kidsSafe: true,
+                year: 2024,
+                match: "96% Match",
+                rating: "U/A 13+",
+                duration: "2h 51m",
+                genres: ["Action", "Thriller"],
+                cast: "Shah Rukh Khan, Nayanthara, Vijay Sethupathi",
+                vibe: "Mass Entertainer, High-Octane, Emotional",
+                synopsis: "A prison warden recruits inmates to commit outrageous crimes that shed light on corruption and injustice — and that lead him to an unexpected reunion.",
+                palette: ["#B91C1C", "#312E81", "#09090B"],
+                accent: "#FCA5A5",
+                symbol: "blade"
+            },
+            {
+                id: "chhota-bheem-dholakpur",
+                rank: 11,
+                title: "MIGHTY LITTLE BHEEM",
+                subtitle: "FESTIVAL OF LIGHTS",
+                type: "series",
+                isNew: true,
+                kidsSafe: true,
+                year: 2026,
+                match: "95% Match",
+                rating: "U",
+                duration: "4 Seasons",
+                genres: ["Family", "Comedy", "Action"],
+                cast: "Kids Animation Ensemble",
+                vibe: "Cheerful, Playful, Family-Friendly",
+                synopsis: "Strong, curious and infinitely adorable, toddler Bheem embarks on playful adventures across his Indian village in search of laddoos!",
+                palette: ["#F59E0B", "#B45309", "#1C1917"],
+                accent: "#FDE047",
+                symbol: "crown",
+                episodes: [
+                    { num: 1, title: "The Great Laddoo Chase", dur: "14m", desc: "Bheem follows a trail of sweet laddoos straight into the royal palace." },
+                    { num: 2, title: "Kite Flying Day", dur: "15m", desc: "Bheem helps his friends win the village kite festival." }
+                ]
+            },
+            {
+                id: "leo-kashmir",
+                rank: 12,
+                title: "LEO",
+                subtitle: "BLOODY SWEET",
+                type: "movie",
+                isNew: false,
+                kidsSafe: false,
+                year: 2024,
+                match: "95% Match",
+                rating: "U/A 16+",
+                duration: "2h 44m",
+                genres: ["Action", "Crime", "Thriller"],
+                cast: "Vijay, Sanjay Dutt, Trisha Krishnan, Arjun Sarja",
+                vibe: "Stylish Action, Intense, Fast-Paced",
+                synopsis: "Things start to go awry for a mild-mannered café owner in Himachal when a dangerous cartel insists he is a presumed-dead gangster.",
+                palette: ["#0284C7", "#1E293B", "#090D16"],
+                accent: "#7DD3FC",
+                symbol: "blade"
+            },
+            {
+                id: "kota-factory",
+                rank: 13,
+                title: "KOTA FACTORY",
+                subtitle: "JEETU BHAIYA",
+                type: "series",
+                isNew: false,
+                kidsSafe: true,
+                year: 2025,
+                match: "98% Match",
+                rating: "U/A 13+",
+                duration: "3 Seasons",
+                genres: ["Drama", "Comedy"],
+                cast: "Jitendra Kumar, Mayur More, Ranjan Raj, Alam Khan",
+                vibe: "Inspiring, Relatable, Authentic",
+                synopsis: "Dedicated to Shrimati SL Loney ji, this monochrome drama follows IIT aspirants navigating pressure, friendship, and mentorship in Kota.",
+                palette: ["#52525B", "#27272A", "#09090B"],
+                accent: "#E4E4E7",
+                symbol: "triquetra",
+                episodes: [
+                    { num: 1, title: "Inventory", dur: "42m", desc: "Vaibhav shifts to Kota and struggles to get admission into Prodigy Classes." },
+                    { num: 2, title: "Assembly Line", dur: "39m", desc: "Jeetu Bhaiya gives a life-changing lecture on building habits." }
+                ]
+            },
+            {
+                id: "interstellar-odyssey",
+                rank: 14,
+                title: "CYBER MUMBAI 2099",
+                subtitle: "NEON MONSOON",
+                type: "movie",
+                isNew: true,
+                kidsSafe: true,
+                year: 2026,
+                match: "94% Match",
+                rating: "U/A 13+",
+                duration: "2h 19m",
+                genres: ["Sci-Fi", "Action", "Thriller"],
+                cast: "Hrithik Roshan, Sobhita Dhulipala, Rana Daggubati",
+                vibe: "Cyberpunk, Futuristic, Sleek",
+                synopsis: "In a rain-drenched vertical megacity, a rogue cyber-detective uncovers an AI conspiracy threatening 40 million citizens.",
+                palette: ["#00B4D8", "#03045E", "#050517"],
+                accent: "#90E0EF",
+                symbol: "rift"
+            }
+        ];
+
+        // ==================== 2. PERSISTENT STATE ====================
+        let state = {
+            activeNav: "home",
+            homeCategory: "all",
+            searchQuery: "",
+            searchGenre: "all",
+            myList: JSON.parse(localStorage.getItem("spider_saved")) || ["stranger-things", "kalki-2898", "sacred-games"],
+            continueWatching: JSON.parse(localStorage.getItem("spider_continue")) || {
+                "stranger-things": { progress: 68, ep: 1, timeLeft: "18m left" },
+                "kalki-2898": { progress: 42, ep: 1, timeLeft: "1h 42m left" },
+                "panchayat-phulera": { progress: 25, ep: 1, timeLeft: "27m left" }
+            },
+            user: JSON.parse(localStorage.getItem("spider_user")) || null,
+            authMode: "login",
+            billboardIndex: 0
+        };
+
+        function saveState() {
+            localStorage.setItem("spider_saved", JSON.stringify(state.myList));
+            localStorage.setItem("spider_continue", JSON.stringify(state.continueWatching));
+            localStorage.setItem("spider_user", JSON.stringify(state.user));
+        }
+
+        // ==================== 3. SVG POSTER & BACKDROP ARTWORK ====================
+        function getCustomSVGArt(symbol, accent, sizeClass = "w-20 h-20") {
+            switch (symbol) {
+                case "rift":
+                    return `<svg class="${sizeClass}" viewBox="0 0 100 100" fill="none">
+                        <path d="M52 8L40 36L58 48L36 74L50 92" stroke="${accent}" stroke-width="4.5" stroke-linecap="round"/>
+                        <circle cx="50" cy="50" r="36" stroke="${accent}" stroke-width="1.5" stroke-dasharray="5 5"/>
+                    </svg>`;
+                case "chakra":
+                    return `<svg class="${sizeClass}" viewBox="0 0 100 100" fill="none">
+                        <circle cx="50" cy="50" r="36" stroke="${accent}" stroke-width="2.5" stroke-dasharray="6 4"/>
+                        <polygon points="50,10 56,44 90,50 56,56 50,90 44,56 10,50 44,44" fill="${accent}" fill-opacity="0.8"/>
+                    </svg>`;
+                case "mandala":
+                    return `<svg class="${sizeClass}" viewBox="0 0 100 100" fill="none">
+                        <circle cx="50" cy="50" r="34" stroke="${accent}" stroke-width="2.5"/>
+                        <circle cx="50" cy="50" r="20" stroke="#FFF" stroke-width="1.5" stroke-opacity="0.75"/>
+                        <rect x="33" y="33" width="34" height="34" transform="rotate(45 50 50)" stroke="${accent}" stroke-width="2"/>
+                    </svg>`;
+                case "firewater":
+                    return `<svg class="${sizeClass}" viewBox="0 0 100 100" fill="none">
+                        <path d="M35 75C22 60 28 38 45 22C42 42 54 52 46 75H35Z" fill="#FB923C"/>
+                        <path d="M62 75C75 60 69 38 52 22C55 42 43 52 51 75H62Z" fill="${accent}"/>
+                    </svg>`;
+                case "mask":
+                    return `<svg class="${sizeClass}" viewBox="0 0 100 100" fill="none">
+                        <path d="M28 24C28 16 72 16 72 24V56C72 74 50 86 50 86C50 86 28 74 28 56V24Z" stroke="#FFF" stroke-width="3" fill="${accent}" fill-opacity="0.25"/>
+                        <circle cx="40" cy="44" r="4" fill="#FFF"/><circle cx="60" cy="44" r="4" fill="#FFF"/>
+                        <path d="M38 64Q50 72 62 64" stroke="#FFF" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>`;
+                case "crown":
+                    return `<svg class="${sizeClass}" viewBox="0 0 100 100" fill="none">
+                        <path d="M18 70L12 34L34 50L50 24L66 50L88 34L82 70H18Z" stroke="${accent}" stroke-width="3" fill="${accent}" fill-opacity="0.28"/>
+                        <rect x="18" y="74" width="64" height="6" rx="3" fill="#FFF"/>
+                    </svg>`;
+                case "triquetra":
+                    return `<svg class="${sizeClass}" viewBox="0 0 100 100" fill="none">
+                        <circle cx="50" cy="50" r="32" stroke="${accent}" stroke-width="2"/>
+                        <polygon points="50,18 78,68 22,68" stroke="#FFF" stroke-width="2.5"/>
+                        <polygon points="50,82 78,32 22,32" stroke="${accent}" stroke-width="2.5"/>
+                    </svg>`;
+                case "shapes":
+                    return `<svg class="${sizeClass}" viewBox="0 0 100 100" fill="none">
+                        <circle cx="50" cy="24" r="10" stroke="#FFF" stroke-width="3"/>
+                        <polygon points="50,42 63,63 37,63" stroke="${accent}" stroke-width="3"/>
+                        <rect x="39" y="70" width="22" height="22" stroke="#FFF" stroke-width="3"/>
+                    </svg>`;
+                default:
+                    return `<svg class="${sizeClass}" viewBox="0 0 100 100" fill="none">
+                        <path d="M25 80L75 20L82 27L32 87H25V80Z" fill="${accent}"/>
+                        <circle cx="50" cy="50" r="35" stroke="#FFF" stroke-width="1.5" stroke-opacity="0.4"/>
+                    </svg>`;
+            }
+        }
+
+        // ==================== 4. 4-TAB NAVIGATION CONTROLLER ====================
+        function switchBottomTab(tabName) {
+            state.activeNav = tabName;
+
+            document.querySelectorAll(".view-section").forEach(sec => {
+                sec.classList.toggle("active", sec.id === `tab-${tabName}`);
+            });
+
+            document.querySelectorAll(".bottom-nav-btn").forEach(btn => {
+                const isCurrent = btn.getAttribute("data-nav") === tabName;
+                btn.classList.toggle("text-netflixRed", isCurrent);
+                btn.classList.toggle("text-neutral-400", !isCurrent);
+            });
+
+            window.scrollTo({ top: 0, behavior: "instant" });
+
+            if (tabName === "home") {
+                renderBillboard();
+                renderHomeContent();
+            } else if (tabName === "search") {
+                renderSearchView();
+                setTimeout(() => document.getElementById("dedicated-search-input").focus(), 50);
+            } else if (tabName === "saved") {
+                renderSavedView();
+            } else if (tabName === "profile") {
+                renderProfileView();
+            }
+        }
+
+        function updateBadgesAndUserUI() {
+            const count = state.myList.length;
+            const badge = document.getElementById("bottom-saved-badge");
+            badge.textContent = count;
+            badge.classList.toggle("hidden", count === 0);
+
+            const pill = document.getElementById("header-account-pill");
+            pill.textContent = state.user ? `Hi, ${state.user.name}` : "Guest Mode";
+        }
+
+        // ==================== 5. HOME TAB (BILLBOARD, TOP 10 & RICH ROWS) ====================
+        function renderBillboard() {
+            const items = CATALOG.slice(0, 5);
+            const current = items[state.billboardIndex % items.length];
+            const isSaved = state.myList.includes(current.id);
+
+            document.getElementById("billboard-backdrop").innerHTML = `
+                <div class="w-full h-full relative flex items-center justify-end pr-8 sm:pr-24"
+                     style="background: radial-gradient(circle at 75% 35%, ${current.palette[0]} 0%, ${current.palette[1]} 55%, #09090b 100%);">
+                    <div class="scale-[2.2] sm:scale-[3.2] opacity-55 pointer-events-none">
+                        ${getCustomSVGArt(current.symbol, current.accent)}
+                    </div>
+                </div>
+            `;
+
+            document.getElementById("billboard-badge").textContent = current.type === "series" ? "SPIDER ORIGINAL SERIES" : "SPIDER BLOCKBUSTER FILM";
+            document.getElementById("billboard-title").textContent = current.title;
+            document.getElementById("billboard-meta").innerHTML = `
+                <span class="text-[#46d369]">${current.match}</span>
+                <span>•</span>
+                <span>${current.year}</span>
+                <span>•</span>
+                <span class="px-1.5 py-0.5 border border-neutral-500 rounded text-xs">${current.rating}</span>
+                <span>•</span>
+                <span>${current.duration}</span>
+            `;
+            document.getElementById("billboard-desc").textContent = current.synopsis;
+
+            document.getElementById("billboard-save-icon").textContent = isSaved ? "♥" : "♡";
+            document.getElementById("billboard-save-icon").className = isSaved ? "text-netflixRed text-base" : "text-white text-base";
+            document.getElementById("billboard-save-text").textContent = isSaved ? "Saved" : "Save";
+
+            document.getElementById("billboard-play-btn").onclick = () => openVideoPlayer(current.id, 1);
+            document.getElementById("billboard-save-btn").onclick = () => toggleSavedItem(current.id);
+            document.getElementById("billboard-info-btn").onclick = () => openDetailModal(current.id);
+
+            const dots = document.getElementById("billboard-dots");
+            dots.innerHTML = items.map((_, i) => `
+                <button type="button" data-bb-dot="${i}" aria-label="Slide ${i + 1}" class="h-1.5 rounded-full transition-all ${i === (state.billboardIndex % items.length) ? "w-6 bg-white" : "w-1.5 bg-white/35 hover:bg-white/70"}"></button>
+            `).join("");
+            dots.querySelectorAll("[data-bb-dot]").forEach(d => {
+                d.addEventListener("click", () => {
+                    state.billboardIndex = parseInt(d.getAttribute("data-bb-dot"), 10);
+                    renderBillboard();
+                });
+            });
+        }
+
+        function createMediaCardHTML(item, options = {}) {
+            const isSaved = state.myList.includes(item.id);
+            const cwData = options.showProgress ? state.continueWatching[item.id] : null;
+
+            return `
+                <div class="media-card group relative flex-shrink-0 ${options.gridMode ? "w-full" : "w-52 sm:w-64 md:w-72"} rounded-xl overflow-hidden bg-[#121215] border border-white/10 shadow-lg cursor-pointer" data-card-id="${item.id}">
+                    <div class="aspect-video w-full relative p-3.5 flex flex-col justify-between overflow-hidden"
+                         style="background: radial-gradient(circle at 75% 25%, ${item.palette[0]} 0%, ${item.palette[1]} 65%, ${item.palette[2]} 100%);">
+                        <div class="flex items-center justify-between z-10">
+                            <span class="px-1.5 py-0.5 rounded bg-black/55 text-[10px] font-bold uppercase tracking-wider text-neutral-200">
+                                ${item.type === "series" ? "Series" : "Movie"}
+                            </span>
+                            ${item.isNew ? `<span class="px-1.5 py-0.5 rounded bg-netflixRed text-[10px] font-extrabold uppercase text-white">New</span>` : ""}
+                        </div>
+
+                        <div class="self-center my-auto opacity-85 group-hover:scale-110 transition-transform duration-300">
+                            ${getCustomSVGArt(item.symbol, item.accent, "w-14 h-14 sm:w-16 sm:h-16")}
+                        </div>
+
+                        <p class="font-display text-xl sm:text-2xl tracking-wider text-white drop-shadow z-10 truncate">${item.title}</p>
+                    </div>
+
+                    ${cwData ? `
+                        <div class="w-full h-1 bg-neutral-800">
+                            <div class="h-full bg-netflixRed" style="width: ${cwData.progress}%"></div>
+                        </div>
+                    ` : ""}
+
+                    <div class="p-3 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5 text-[11px] font-semibold">
+                                <span class="text-[#46d369]">${item.match}</span>
+                                <span class="text-neutral-500">•</span>
+                                <span class="text-neutral-400">${cwData ? cwData.timeLeft : item.year}</span>
+                                <span class="px-1 border border-neutral-700 rounded text-[10px] text-neutral-400">${item.rating}</span>
+                            </div>
+
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" data-action="save" data-id="${item.id}" aria-label="Save"
+                                        class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 ${isSaved ? "text-netflixRed" : "text-white"} flex items-center justify-center text-xs transition">
+                                    ${isSaved ? "♥" : "♡"}
+                                </button>
+                                <button type="button" data-action="play" data-id="${item.id}" aria-label="Play"
+                                        class="w-7 h-7 rounded-full bg-white hover:bg-neutral-200 text-black flex items-center justify-center text-[10px] font-bold transition">
+                                    ▶
+                                </button>
+                            </div>
+                        </div>
+
+                        <p class="text-[11px] text-neutral-400 truncate">${item.genres.join(" • ")}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderTop10Row(items) {
+            return `
+                <div class="space-y-3">
+                    <h3 class="text-base sm:text-xl font-bold text-white">Top 10 in India Today</h3>
+                    <div class="relative group">
+                        <button type="button" data-scroll-target="row-top10" data-dir="-1" class="row-arrow hidden md:flex items-center justify-center absolute -left-3 top-0 bottom-0 z-30 w-9 bg-black/75 hover:bg-black/95 text-white opacity-0 group-hover:opacity-100 transition rounded-l-lg">‹</button>
+                        <div id="row-top10" class="flex gap-4 sm:gap-6 overflow-x-auto no-scrollbar py-2 scroll-smooth">
+                            ${items.map((item, idx) => `
+                                <div class="media-card flex-shrink-0 flex items-end cursor-pointer" data-card-id="${item.id}">
+                                    <span class="top10-rank-num text-[110px] sm:text-[135px] -mr-4 sm:-mr-5 z-0">${idx + 1}</span>
+                                    <div class="relative z-10 w-32 sm:w-36 aspect-[2/3] rounded-xl overflow-hidden border border-white/15 p-3 flex flex-col justify-between shadow-xl"
+                                         style="background: linear-gradient(155deg, ${item.palette[0]} 0%, ${item.palette[1]} 65%, ${item.palette[2]} 100%);">
+                                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-white/80">TOP ${idx + 1}</span>
+                                        <div class="self-center">${getCustomSVGArt(item.symbol, item.accent, "w-14 h-14")}</div>
+                                        <div>
+                                            <p class="font-display text-lg leading-tight tracking-wide text-white truncate">${item.title}</p>
+                                            <p class="text-[10px] text-neutral-300 truncate">${item.genres[0]}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join("")}
+                        </div>
+                        <button type="button" data-scroll-target="row-top10" data-dir="1" class="row-arrow hidden md:flex items-center justify-center absolute -right-3 top-0 bottom-0 z-30 w-9 bg-black/75 hover:bg-black/95 text-white opacity-0 group-hover:opacity-100 transition rounded-r-lg">›</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderCarouselRow(title, items, options = {}) {
+            if (!items.length) return "";
+            const rowId = "row-" + title.toLowerCase().replace(/[^a-z0-9]/g, "");
+            return `
+                <div class="space-y-3">
+                    <h3 class="text-base sm:text-xl font-bold text-white">${title}</h3>
+                    <div class="relative group">
+                        <button type="button" data-scroll-target="${rowId}" data-dir="-1" class="row-arrow hidden md:flex items-center justify-center absolute -left-3 top-0 bottom-0 z-30 w-9 bg-black/75 hover:bg-black/95 text-white opacity-0 group-hover:opacity-100 transition rounded-l-lg">‹</button>
+                        <div id="${rowId}" class="flex gap-3.5 sm:gap-4 overflow-x-auto no-scrollbar py-1 scroll-smooth">
+                            ${items.map(item => createMediaCardHTML(item, options)).join("")}
+                        </div>
+                        <button type="button" data-scroll-target="${rowId}" data-dir="1" class="row-arrow hidden md:flex items-center justify-center absolute -right-3 top-0 bottom-0 z-30 w-9 bg-black/75 hover:bg-black/95 text-white opacity-0 group-hover:opacity-100 transition rounded-r-lg">›</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderHomeContent() {
+            const area = document.getElementById("home-content-area");
+            const billboard = document.getElementById("billboard-section");
+            const filterBar = document.getElementById("home-filter-bar");
+
+            document.querySelectorAll(".home-cat-btn").forEach(btn => {
+                const active = btn.getAttribute("data-cat") === state.homeCategory;
+                btn.className = active
+                    ? "home-cat-btn px-4 py-1.5 rounded-full bg-white text-black font-bold text-xs sm:text-sm whitespace-nowrap transition"
+                    : "home-cat-btn px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-neutral-200 font-medium text-xs sm:text-sm whitespace-nowrap transition";
+            });
+
+            if (state.homeCategory !== "all") {
+                billboard.classList.add("hidden");
+                filterBar.classList.remove("-mt-6", "sm:-mt-8");
+                filterBar.classList.add("pt-20", "sm:pt-24");
+
+                let filtered = CATALOG;
+                if (state.homeCategory === "series") filtered = CATALOG.filter(i => i.type === "series");
+                if (state.homeCategory === "movie") filtered = CATALOG.filter(i => i.type === "movie");
+                if (state.homeCategory === "new") filtered = CATALOG.filter(i => i.isNew);
+
+                area.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+                        ${filtered.map(m => createMediaCardHTML(m, { gridMode: true })).join("")}
+                    </div>
+                `;
+                bindCardInteractions(area);
+                return;
+            }
+
+            billboard.classList.remove("hidden");
+            filterBar.classList.add("-mt-6", "sm:-mt-8");
+            filterBar.classList.remove("pt-20", "sm:pt-24");
+
+            const cwItems = CATALOG.filter(i => state.continueWatching[i.id]);
+            const top10 = CATALOG.slice(0, 10);
+            const indianHits = CATALOG.filter(i => ["kalki-2898", "sacred-games", "rrr-rise", "heeramandi", "panchayat-phulera", "jawan-extended", "leo-kashmir", "kota-factory"].includes(i.id));
+            const sciFiThriller = CATALOG.filter(i => i.genres.includes("Sci-Fi") || i.genres.includes("Thriller"));
+            const actionBlockbusters = CATALOG.filter(i => i.genres.includes("Action"));
+
+            area.innerHTML = [
+                renderCarouselRow("Continue Watching", cwItems, { showProgress: true }),
+                renderTop10Row(top10),
+                renderCarouselRow("Blockbuster Indian Hits", indianHits),
+                renderCarouselRow("Sci-Fi & Mind-Bending Thrillers", sciFiThriller),
+                renderCarouselRow("High-Octane Action", actionBlockbusters)
+            ].join("");
+
+            bindCardInteractions(area);
+        }
+
+        // ==================== 6. SEARCH TAB VIEW ====================
+        function renderSearchView() {
+            const q = state.searchQuery.trim().toLowerCase();
+            let results = CATALOG;
+
+            if (state.searchGenre !== "all") {
+                results = results.filter(i => i.genres.includes(state.searchGenre));
+            }
+            if (q) {
+                results = results.filter(i =>
+                    i.title.toLowerCase().includes(q) ||
+                    i.subtitle.toLowerCase().includes(q) ||
+                    i.cast.toLowerCase().includes(q) ||
+                    i.genres.some(g => g.toLowerCase().includes(q))
+                );
+            }
+
+            const status = document.getElementById("search-status-text");
+            status.textContent = q || state.searchGenre !== "all"
+                ? `Found ${results.length} matching ${results.length === 1 ? "title" : "titles"}`
+                : `Showing all ${results.length} titles`;
+
+            const grid = document.getElementById("search-results-grid");
+            if (!results.length) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-16 text-center space-y-2">
+                        <p class="text-base font-bold text-neutral-300">No matching movies or shows found</p>
+                        <p class="text-xs text-neutral-500">Try searching for "Stranger Things", "Kalki", "Action", or "Sci-Fi".</p>
+                    </div>
+                `;
+                return;
+            }
+            grid.innerHTML = results.map(m => createMediaCardHTML(m, { gridMode: true })).join("");
+            bindCardInteractions(grid);
+        }
+
+        // ==================== 7. SAVED TAB VIEW ====================
+        function renderSavedView() {
+            const savedItems = CATALOG.filter(i => state.myList.includes(i.id));
+            document.getElementById("saved-total-pill").textContent = `${savedItems.length} ${savedItems.length === 1 ? "Title" : "Titles"}`;
+
+            const grid = document.getElementById("saved-results-grid");
+            if (!savedItems.length) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-20 flex flex-col items-center justify-center text-center">
+                        <span class="text-4xl text-neutral-600 mb-3">♡</span>
+                        <p class="text-base font-bold text-neutral-300">Your watchlist is empty</p>
+                        <p class="text-xs sm:text-sm text-neutral-500 mt-1 max-w-sm">Tap the heart icon on any movie or series to save it here for quick access.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = savedItems.map(m => createMediaCardHTML(m, { gridMode: true })).join("");
+            bindCardInteractions(grid);
+        }
+
+        // ==================== 8. PROFILE TAB VIEW ====================
+        function renderProfileView() {
+            const authCard = document.getElementById("profile-auth-card");
+            const loggedCard = document.getElementById("profile-loggedin-card");
+
+            if (state.user) {
+                authCard.classList.add("hidden");
+                loggedCard.classList.remove("hidden");
+                document.getElementById("loggedin-avatar-circle").textContent = state.user.name[0].toUpperCase();
+                document.getElementById("loggedin-user-name").textContent = state.user.name;
+                document.getElementById("loggedin-user-email").textContent = state.user.email;
+                document.getElementById("loggedin-saved-count").textContent = state.myList.length;
+                return;
+            }
+
+            authCard.classList.remove("hidden");
+            loggedCard.classList.add("hidden");
+
+            const isSignUp = state.authMode === "signup";
+            document.getElementById("auth-heading").textContent = isSignUp ? "Create Account" : "Sign In";
+            document.getElementById("auth-subheading").textContent = isSignUp
+                ? "Join Spider Streaming to save shows and sync playback"
+                : "Sign in to sync your saved watchlist and continue watching";
+            document.getElementById("signup-name-field").classList.toggle("hidden", !isSignUp);
+            document.getElementById("profile-auth-submit").textContent = isSignUp ? "Create Account" : "Sign In";
+
+            document.getElementById("mode-login-tab").className = !isSignUp ? "py-2 rounded-md bg-netflixRed text-white transition" : "py-2 rounded-md text-neutral-400 hover:text-white transition";
+            document.getElementById("mode-signup-tab").className = isSignUp ? "py-2 rounded-md bg-netflixRed text-white transition" : "py-2 rounded-md text-neutral-400 hover:text-white transition";
+        }
+
+        function bindCardInteractions(container) {
+            container.querySelectorAll(".row-arrow").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const target = document.getElementById(btn.getAttribute("data-scroll-target"));
+                    const dir = parseInt(btn.getAttribute("data-dir"), 10);
+                    if (target) target.scrollBy({ left: dir * 580, behavior: "smooth" });
+                });
+            });
+
+            container.querySelectorAll(".media-card").forEach(card => {
+                card.addEventListener("click", (e) => {
+                    if (e.target.closest("[data-action]")) return;
+                    openDetailModal(card.getAttribute("data-card-id"));
+                });
+            });
+
+            container.querySelectorAll("[data-action]").forEach(btn => {
+                btn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    const action = btn.getAttribute("data-action");
+                    const id = btn.getAttribute("data-id");
+                    if (action === "play") openVideoPlayer(id, 1);
+                    if (action === "save") toggleSavedItem(id);
+                });
+            });
+        }
+
+        function toggleSavedItem(id) {
+            const idx = state.myList.indexOf(id);
+            if (idx === -1) {
+                state.myList.push(id);
+            } else {
+                state.myList.splice(idx, 1);
+            }
+            saveState();
+            updateBadgesAndUserUI();
+
+            if (state.activeNav === "home") {
+                renderBillboard();
+                renderHomeContent();
+            } else if (state.activeNav === "search") {
+                renderSearchView();
+            } else if (state.activeNav === "saved") {
+                renderSavedView();
+            }
+            if (currentDetailId === id) updateDetailSaveButton(id);
+        }
+
+        // ==================== 9. RICH TITLE DETAIL MODAL ====================
+        let currentDetailId = null;
+
+        function updateDetailSaveButton(id) {
+            const btn = document.getElementById("detail-mylist-btn");
+            const isSaved = state.myList.includes(id);
+            btn.textContent = isSaved ? "♥ Saved in Watchlist" : "♡ Save to Watchlist";
+            btn.classList.toggle("text-netflixRed", isSaved);
+        }
+
+        function openDetailModal(id) {
+            const item = CATALOG.find(i => i.id === id);
+            if (!item) return;
+            currentDetailId = id;
+
+            document.getElementById("detail-banner").innerHTML = `
+                <div class="w-full h-full relative flex items-center justify-center"
+                     style="background: radial-gradient(circle at 70% 30%, ${item.palette[0]} 0%, ${item.palette[1]} 60%, #121215 100%);">
+                    <div class="scale-125 opacity-90">${getCustomSVGArt(item.symbol, item.accent)}</div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#121215] via-transparent to-black/25"></div>
+                </div>
+            `;
+
+            document.getElementById("detail-match").textContent = item.match;
+            document.getElementById("detail-year").textContent = item.year;
+            document.getElementById("detail-rating").textContent = item.rating;
+            document.getElementById("detail-duration").textContent = item.duration;
+            document.getElementById("detail-title").textContent = item.title;
+            document.getElementById("detail-subtitle").textContent = item.subtitle;
+            document.getElementById("detail-synopsis").textContent = item.synopsis;
+            document.getElementById("detail-cast").textContent = item.cast;
+            document.getElementById("detail-genres").textContent = item.genres.join(", ");
+            document.getElementById("detail-vibe").textContent = item.vibe;
+
+            updateDetailSaveButton(id);
+            document.getElementById("detail-mylist-btn").onclick = () => toggleSavedItem(id);
+            document.getElementById("detail-play-btn").onclick = () => {
+                closeDetailModal();
+                openVideoPlayer(id, 1);
+            };
+
+            const epSec = document.getElementById("detail-episodes-section");
+            if (item.type === "series" && item.episodes) {
+                epSec.classList.remove("hidden");
+                const epList = document.getElementById("detail-episodes-list");
+                epList.innerHTML = item.episodes.map(ep => `
+                    <div data-play-ep="${ep.num}" class="flex items-start justify-between gap-3 p-3.5 rounded-xl bg-neutral-900/80 hover:bg-neutral-800 border border-white/5 cursor-pointer transition">
+                        <div class="flex items-start gap-3 min-w-0">
+                            <span class="text-sm font-bold text-neutral-500 w-5 text-center pt-0.5">${ep.num}</span>
+                            <div class="min-w-0">
+                                <h4 class="font-semibold text-sm text-white truncate">${ep.title}</h4>
+                                <p class="text-xs text-neutral-400 mt-1 line-clamp-2">${ep.desc}</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-medium text-neutral-400 flex-shrink-0">${ep.dur}</span>
+                    </div>
+                `).join("");
+
+                epList.querySelectorAll("[data-play-ep]").forEach(row => {
+                    row.addEventListener("click", () => {
+                        const epNum = parseInt(row.getAttribute("data-play-ep"), 10);
+                        closeDetailModal();
+                        openVideoPlayer(id, epNum);
+                    });
+                });
+            } else {
+                epSec.classList.add("hidden");
+            }
+
+            // More Like This Recommendations
+            const similar = CATALOG.filter(m => m.id !== item.id && m.genres.some(g => item.genres.includes(g))).slice(0, 3);
+            const moreGrid = document.getElementById("detail-more-grid");
+            moreGrid.innerHTML = similar.map(sim => `
+                <div data-open-sim="${sim.id}" class="rounded-xl overflow-hidden bg-neutral-900 border border-white/10 hover:border-white/25 cursor-pointer transition">
+                    <div class="aspect-video p-3 flex items-center justify-center relative"
+                         style="background: linear-gradient(135deg, ${sim.palette[0]}, ${sim.palette[1]});">
+                        ${getCustomSVGArt(sim.symbol, sim.accent, "w-10 h-10")}
+                        <span class="absolute bottom-2 left-2.5 font-display text-base tracking-wide text-white drop-shadow">${sim.title}</span>
+                    </div>
+                    <div class="p-3">
+                        <div class="flex items-center justify-between text-[11px] text-neutral-400 mb-1">
+                            <span class="text-[#46d369] font-semibold">${sim.match}</span>
+                            <span>${sim.year}</span>
+                        </div>
+                        <p class="text-xs text-neutral-300 line-clamp-2">${sim.synopsis}</p>
+                    </div>
+                </div>
+            `).join("");
+
+            moreGrid.querySelectorAll("[data-open-sim]").forEach(el => {
+                el.addEventListener("click", () => openDetailModal(el.getAttribute("data-open-sim")));
+            });
+
+            const modal = document.getElementById("detail-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeDetailModal() {
+            const modal = document.getElementById("detail-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        // ==================== 10. FULL-SCREEN INTERACTIVE VIDEO PLAYER ====================
+        let playerState = {
+            active: false,
+            playing: false,
+            muted: false,
+            movie: null,
+            episodeNum: 1,
+            currentTime: 0,
+            duration: 180,
+            speed: 1,
+            lang: "en",
+            animFrame: null,
+            audioCtx: null,
+            oscillator: null,
+            gainNode: null,
+            lastTick: 0
+        };
+
+        const SUBTITLE_SCRIPTS = {
+            en: [
+                "[Atmospheric synth score intensifies]",
+                "We only have one shot before the gate closes forever.",
+                "Stay close to the signal — don't look back.",
+                "[Thunder rumbles in the distance]",
+                "This changes everything we thought we knew."
+            ],
+            hi: [
+                "[रहस्यमयी संगीत तेज़ होता है]",
+                "दरवाज़ा हमेशा के लिए बंद होने से पहले हमारे पास सिर्फ़ एक मौका है।",
+                "सिग्नल के करीब रहना — पीछे मुड़कर मत देखना।",
+                "[दूर बादलों की गड़गड़ाहट]",
+                "इससे सब कुछ बदलने वाला है।"
+            ],
+            ta: [
+                "[மர்மமான பின்னணி இசை ஒலிக்கிறது]",
+                "கதவு நிரந்தரமாக மூடுவதற்கு முன் நமக்கு ஒரே ஒரு வாய்ப்பு மட்டுமே உள்ளது.",
+                "சிக்னலைப் பின்தொடருங்கள் — திரும்பிப் பார்க்காதீர்கள்."
+            ],
+            te: [
+                "[ఉత్కంఠభరితమైన నేపథ్య సంగీతం]",
+                "ద్వారం శాశ్వతంగా మూసుకుపోయే ముందు మనకు ఒక్క అవకాశం మాత్రమే ఉంది.",
+                "సిగ్నల్‌ను అనుసరించండి — వెనక్కి తిరిగి చూడకండి."
+            ]
+        };
+
+        function startSynthAmbientAudio() {
+            try {
+                if (!playerState.audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    playerState.audioCtx = new AudioContext();
+                }
+                if (playerState.audioCtx.state === "suspended") {
+                    playerState.audioCtx.resume();
+                }
+                stopSynthAmbientAudio();
+
+                const osc = playerState.audioCtx.createOscillator();
+                const gain = playerState.audioCtx.createGain();
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(65.41, playerState.audioCtx.currentTime);
+                gain.gain.setValueAtTime(playerState.muted ? 0 : 0.04, playerState.audioCtx.currentTime);
+                osc.connect(gain);
+                gain.connect(playerState.audioCtx.destination);
+                osc.start();
+                playerState.oscillator = osc;
+                playerState.gainNode = gain;
+            } catch (e) {}
+        }
+
+        function stopSynthAmbientAudio() {
+            if (playerState.oscillator) {
+                try { playerState.oscillator.stop(); } catch (e) {}
+                playerState.oscillator = null;
+            }
+        }
+
+        function openVideoPlayer(id, epNum = 1) {
+            const movie = CATALOG.find(i => i.id === id) || CATALOG[0];
+            playerState.active = true;
+            playerState.playing = true;
+            playerState.movie = movie;
+            playerState.episodeNum = epNum;
+            playerState.currentTime = 0;
+            playerState.lastTick = performance.now();
+
+            document.getElementById("player-now-playing-title").textContent = movie.title;
+            const epObj = movie.episodes?.find(e => e.num === epNum);
+            document.getElementById("player-now-playing-sub").textContent = epObj
+                ? `S1:E${epObj.num} • ${epObj.title}`
+                : `${movie.year} • ${movie.duration} • 4K Ultra HD`;
+
+            document.getElementById("icon-pause").classList.remove("hidden");
+            document.getElementById("icon-play").classList.add("hidden");
+            document.getElementById("player-paused-badge").classList.add("hidden");
+
+            const view = document.getElementById("view-player");
+            view.classList.remove("hidden");
+
+            startSynthAmbientAudio();
+            resizePlayerCanvas();
+            cancelAnimationFrame(playerState.animFrame);
+            playerState.animFrame = requestAnimationFrame(renderPlayerLoop);
+        }
+
+        function closeVideoPlayer() {
+            playerState.active = false;
+            playerState.playing = false;
+            cancelAnimationFrame(playerState.animFrame);
+            stopSynthAmbientAudio();
+
+            if (playerState.movie && playerState.currentTime > 3) {
+                const pct = Math.min(95, Math.max(12, Math.round((playerState.currentTime / playerState.duration) * 100)));
+                state.continueWatching[playerState.movie.id] = {
+                    progress: pct,
+                    ep: playerState.episodeNum,
+                    timeLeft: `${Math.max(1, Math.round((100 - pct) * 0.4))}m left`
+                };
+                saveState();
+                if (state.activeNav === "home") renderHomeContent();
+            }
+
+            document.getElementById("view-player").classList.add("hidden");
+        }
+
+        function resizePlayerCanvas() {
+            const canvas = document.getElementById("player-canvas");
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function formatTime(secs) {
+            const m = String(Math.floor(secs / 60)).padStart(2, "0");
+            const s = String(Math.floor(secs % 60)).padStart(2, "0");
+            return `${m}:${s}`;
+        }
+
+        function renderPlayerLoop(now) {
+            if (!playerState.active) return;
+            const dt = (now - playerState.lastTick) / 1000;
+            playerState.lastTick = now;
+
+            if (playerState.playing) {
+                playerState.currentTime = Math.min(playerState.duration, playerState.currentTime + dt * playerState.speed);
+                if (playerState.currentTime >= playerState.duration) {
+                    playerState.playing = false;
+                }
+            }
+
+            document.getElementById("player-scrubber").value = playerState.currentTime;
+            document.getElementById("player-time-display").textContent = `${formatTime(playerState.currentTime)} / ${formatTime(playerState.duration)}`;
+
+            const lines = SUBTITLE_SCRIPTS[playerState.lang] || SUBTITLE_SCRIPTS.en;
+            const lineIndex = Math.floor(playerState.currentTime / 6) % lines.length;
+            document.getElementById("player-subtitle-box").textContent = lines[lineIndex];
+
+            const skipBtn = document.getElementById("player-skip-intro-btn");
+            skipBtn.classList.toggle("hidden", playerState.currentTime > 25);
+
+            const canvas = document.getElementById("player-canvas");
+            const ctx = canvas.getContext("2d");
+            const w = canvas.width;
+            const h = canvas.height;
+            const t = playerState.currentTime;
+            const m = playerState.movie;
+
+            const grad = ctx.createRadialGradient(
+                w * (0.5 + Math.sin(t * 0.4) * 0.15),
+                h * (0.45 + Math.cos(t * 0.3) * 0.1),
+                40,
+                w * 0.5,
+                h * 0.5,
+                Math.max(w, h) * 0.75
+            );
+            grad.addColorStop(0, m.palette[0]);
+            grad.addColorStop(0.55, m.palette[1]);
+            grad.addColorStop(1, "#050505");
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, w, h);
+
+            for (let i = 0; i < 24; i++) {
+                const px = ((i * 137 + t * (22 + (i % 5) * 8)) % (w + 100)) - 50;
+                const py = ((i * 89 + Math.sin(t + i) * 35 + h) % h);
+                const radius = 1.5 + (i % 3);
+                ctx.beginPath();
+                ctx.arc(px, py, radius, 0, Math.PI * 2);
+                ctx.fillStyle = i % 2 === 0 ? "rgba(255,255,255,0.28)" : m.accent + "66";
+                ctx.fill();
+            }
+
+            ctx.save();
+            ctx.textAlign = "center";
+            ctx.fillStyle = "rgba(255,255,255,0.14)";
+            ctx.font = `900 ${Math.max(36, Math.floor(w * 0.06))}px 'Bebas Neue', sans-serif`;
+            ctx.fillText(m.title, w / 2, h / 2 + 15);
+            ctx.restore();
+
+            playerState.animFrame = requestAnimationFrame(renderPlayerLoop);
+        }
+
+        function initVideoPlayerControls() {
+            window.addEventListener("resize", () => { if (playerState.active) resizePlayerCanvas(); });
+
+            document.getElementById("player-back-btn").addEventListener("click", closeVideoPlayer);
+
+            const togglePlay = () => {
+                playerState.playing = !playerState.playing;
+                document.getElementById("icon-pause").classList.toggle("hidden", !playerState.playing);
+                document.getElementById("icon-play").classList.toggle("hidden", playerState.playing);
+                document.getElementById("player-paused-badge").classList.toggle("hidden", playerState.playing);
+                if (playerState.playing) startSynthAmbientAudio(); else stopSynthAmbientAudio();
+            };
+
+            document.getElementById("player-playpause-btn").addEventListener("click", togglePlay);
+            document.getElementById("player-center-tap").addEventListener("click", togglePlay);
+
+            document.getElementById("player-rew-btn").addEventListener("click", () => {
+                playerState.currentTime = Math.max(0, playerState.currentTime - 10);
+            });
+            document.getElementById("player-fwd-btn").addEventListener("click", () => {
+                playerState.currentTime = Math.min(playerState.duration, playerState.currentTime + 10);
+            });
+            document.getElementById("player-skip-intro-btn").addEventListener("click", () => {
+                playerState.currentTime = 26;
+            });
+
+            document.getElementById("player-mute-btn").addEventListener("click", (e) => {
+                playerState.muted = !playerState.muted;
+                e.target.textContent = playerState.muted ? "🔇 Muted" : "🔊 Sound On";
+                if (playerState.gainNode && playerState.audioCtx) {
+                    playerState.gainNode.gain.setValueAtTime(playerState.muted ? 0 : 0.04, playerState.audioCtx.currentTime);
+                }
+            });
+
+            document.getElementById("player-speed-select").addEventListener("change", (e) => {
+                playerState.speed = parseFloat(e.target.value);
+            });
+
+            document.getElementById("player-lang-track").addEventListener("change", (e) => {
+                playerState.lang = e.target.value;
+            });
+
+            document.getElementById("player-scrubber").addEventListener("input", (e) => {
+                playerState.currentTime = parseFloat(e.target.value);
+            });
+
+            document.getElementById("player-fullscreen-btn").addEventListener("click", () => {
+                const el = document.getElementById("view-player");
+                if (!document.fullscreenElement) {
+                    el.requestFullscreen?.().catch(() => {});
+                } else {
+                    document.exitFullscreen?.().catch(() => {});
+                }
+            });
+        }
+
+        // ==================== 11. GLOBAL NAVIGATION & EVENT WIRING ====================
+        let isAppInitialized = false;
+        document.addEventListener("DOMContentLoaded", () => {
+            if (isAppInitialized) return;
+            isAppInitialized = true;
+
+            initVideoPlayerControls();
+            updateBadgesAndUserUI();
+
+            document.querySelectorAll(".bottom-nav-btn").forEach(btn => {
+                btn.addEventListener("click", () => switchBottomTab(btn.getAttribute("data-nav")));
+            });
+
+            document.getElementById("brand-logo-btn").addEventListener("click", () => {
+                state.homeCategory = "all";
+                switchBottomTab("home");
+            });
+
+            window.addEventListener("scroll", () => {
+                const nav = document.getElementById("app-navbar");
+                if (window.scrollY > 30) {
+                    nav.classList.add("bg-[#09090b]/95", "backdrop-blur-md");
+                    nav.classList.remove("bg-gradient-to-b");
+                } else {
+                    nav.classList.remove("bg-[#09090b]/95", "backdrop-blur-md");
+                    nav.classList.add("bg-gradient-to-b");
+                }
+            });
+
+            document.querySelectorAll(".home-cat-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    state.homeCategory = btn.getAttribute("data-cat");
+                    renderHomeContent();
+                });
+            });
+
+            const sInput = document.getElementById("dedicated-search-input");
+            const sClear = document.getElementById("dedicated-search-clear");
+            sInput.addEventListener("input", (e) => {
+                state.searchQuery = e.target.value;
+                sClear.classList.toggle("hidden", !state.searchQuery);
+                renderSearchView();
+            });
+            sClear.addEventListener("click", () => {
+                state.searchQuery = "";
+                sInput.value = "";
+                sClear.classList.add("hidden");
+                renderSearchView();
+            });
+
+            document.querySelectorAll(".search-genre-chip").forEach(chip => {
+                chip.addEventListener("click", () => {
+                    state.searchGenre = chip.getAttribute("data-sgenre");
+                    document.querySelectorAll(".search-genre-chip").forEach(c => {
+                        const active = c.getAttribute("data-sgenre") === state.searchGenre;
+                        c.className = active
+                            ? "search-genre-chip px-3.5 py-1.5 rounded-full bg-netflixRed text-white font-semibold whitespace-nowrap"
+                            : "search-genre-chip px-3.5 py-1.5 rounded-full bg-neutral-900 hover:bg-neutral-800 text-neutral-300 whitespace-nowrap";
+                    });
+                    renderSearchView();
+                });
+            });
+
+            document.getElementById("mode-login-tab").addEventListener("click", () => {
+                state.authMode = "login";
+                renderProfileView();
+            });
+            document.getElementById("mode-signup-tab").addEventListener("click", () => {
+                state.authMode = "signup";
+                renderProfileView();
+            });
+
+            document.getElementById("profile-auth-form").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const email = document.getElementById("profile-email-input").value.trim();
+                const pass = document.getElementById("profile-pass-input").value.trim();
+                const fullName = document.getElementById("profile-fullname-input").value.trim();
+                const msgEl = document.getElementById("profile-auth-msg");
+
+                if (!email || !email.includes("@") || pass.length < 4) {
+                    msgEl.classList.remove("hidden");
+                    msgEl.textContent = "Please enter a valid email and a password (min 4 characters).";
+                    return;
+                }
+
+                const displayName = state.authMode === "signup" && fullName
+                    ? fullName
+                    : email.split("@")[0];
+
+                state.user = { name: displayName, email };
+                saveState();
+                updateBadgesAndUserUI();
+                msgEl.classList.add("hidden");
+                renderProfileView();
+            });
+
+            document.getElementById("demo-signin-btn").addEventListener("click", () => {
+                state.user = { name: "Spider Member", email: "member@spiderstreaming.in" };
+                saveState();
+                updateBadgesAndUserUI();
+                renderProfileView();
+            });
+
+            document.getElementById("profile-logout-btn").addEventListener("click", () => {
+                state.user = null;
+                saveState();
+                updateBadgesAndUserUI();
+                renderProfileView();
+            });
+
+            document.getElementById("close-detail-modal-btn").addEventListener("click", closeDetailModal);
+            document.getElementById("detail-modal").addEventListener("click", (e) => {
+                if (e.target === document.getElementById("detail-modal")) closeDetailModal();
+            });
+
+            setInterval(() => {
+                if (state.activeNav === "home" && state.homeCategory === "all") {
+                    state.billboardIndex++;
+                    renderBillboard();
+                }
+            }, 9000);
+
+            switchBottomTab("home");
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+{
+  "serversConfig": {
+    "customServers": [],
+    "disabledServerIds": [],
+    "defaultServerId": 1
+  },
+  "homeCatalog": {
+    "customMovies": [],
+    "heroMovieId": "tt0371746",
+    "customHero": {
+      "isEnabled": true,
+      "title": "Iron Man: Mark 85 • Stark Cinema Premiere",
+      "subtitle": "Tony Stark powers the Mark 85 armor. Stream the complete Marvel Cinematic Universe in 4K Ultra HD with Hindi Dubbed & Multi-Audio servers.",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/cyecB7godJ6kNHGON0Fbrz9RIwm.jpg",
+      "imdbId": "tt0371746",
+      "tmdbId": "1726",
+      "type": "movie",
+      "badgeText": "STARK INDUSTRIES 4K",
+      "rating": "9.4",
+      "year": "2024"
+    },
+    "heroBanners": [
+      {
+        "id": "hero_ironman",
+        "title": "Iron Man: Mark 85 • Stark Cinema Premiere",
+        "subtitle": "Tony Stark powers the Mark 85 armor. Stream the complete Marvel Cinematic Universe in 4K Ultra HD with Hindi Dubbed & Multi-Audio servers.",
+        "backdropUrl": "https://image.tmdb.org/t/p/w1280/cyecB7godJ6kNHGON0Fbrz9RIwm.jpg",
+        "imdbId": "tt0371746",
+        "tmdbId": "1726",
+        "type": "movie",
+        "badgeText": "STARK INDUSTRIES 4K",
+        "rating": "9.4",
+        "year": "2024",
+        "isEnabled": true
+      },
+      {
+        "id": "hero_spiderman",
+        "title": "Spider-Man: No Way Home",
+        "subtitle": "Peter Parker seeks the help of Doctor Strange to reverse the exposure of his identity. Multiverse villains collide.",
+        "backdropUrl": "https://image.tmdb.org/t/p/w1280/14QbnygCuTO0vl7CAFmPf1fgZfV.jpg",
+        "imdbId": "tt10872600",
+        "tmdbId": "634649",
+        "type": "movie",
+        "badgeText": "VIP PREMIERE",
+        "rating": "8.5",
+        "year": "2021",
+        "isEnabled": true
+      },
+      {
+        "id": "hero_kalki",
+        "title": "Kalki 2898 AD",
+        "subtitle": "A modern avatar of Vishnu descends upon earth to protect the world from evil forces in a dystopian mythological epic.",
+        "backdropUrl": "https://image.tmdb.org/t/p/w1280/8pjWLamCSylsgT036kH2tX4g1Bf.jpg",
+        "imdbId": "tt23473480",
+        "tmdbId": "801688",
+        "type": "movie",
+        "badgeText": "BOLLYWOOD 4K",
+        "rating": "8.2",
+        "year": "2024",
+        "isEnabled": true
+      },
+      {
+        "id": "hero_stree2",
+        "title": "Stree 2: Sarkate Ka Aatank",
+        "subtitle": "The town of Chanderi is haunted once again by a headless phantom. Vicky, Bitta and friends assemble to rescue the abducted.",
+        "backdropUrl": "https://image.tmdb.org/t/p/w1280/vGNYtVwS7i6541D09r41YhA2oV5.jpg",
+        "imdbId": "tt28373307",
+        "tmdbId": "1079091",
+        "type": "movie",
+        "badgeText": "BLOCKBUSTER HIT",
+        "rating": "8.0",
+        "year": "2024",
+        "isEnabled": true
+      },
+      {
+        "id": "hero_strangerthings",
+        "title": "Stranger Things 5 • The Final Battle",
+        "subtitle": "The epic conclusion. Vecna and the Upside Down clash with Hawkins for the fate of reality in 4K Dolby Vision.",
+        "backdropUrl": "https://image.tmdb.org/t/p/w1280/56v2KjBlU4XaOv9rVYEQypROD7P.jpg",
+        "imdbId": "tt4574334",
+        "tmdbId": "66732",
+        "type": "tv",
+        "badgeText": "TRENDING SERIES",
+        "rating": "8.7",
+        "year": "2025",
+        "isEnabled": true
+      }
+    ],
+    "autoSlideHero": true,
+    "heroSlideInterval": 5000,
+    "hiddenMovieIds": [],
+    "movieOrder": [],
+    "useCustomCatalog": false
+  },
+  "wallpaperConfig": {
+    "mode": "preset",
+    "presetKey": "ironman_mark85",
+    "customUrl": "",
+    "uploadedDataUrl": "",
+    "opacity": 0.42
+  },
+  "announcementConfig": {
+    "isEnabled": true,
+    "message": "⚡ J.A.R.V.I.S. ONLINE: Welcome to Kishan Cinema Stark Edition! All 4K Ultra HD & Multi-Audio servers running at 100% Core Power.",
+    "badge": "STARK PROTOCOL",
+    "theme": "cinema_gold",
+    "font": "modern",
+    "animation": "marquee"
+  },
+  "broadcastPopup": {
+    "isEnabled": false,
+    "title": "Stark Industries Cinema VIP",
+    "message": "Enjoy buffer-free 4K streaming powered by multi-server architecture. Download the APK for Android & Smart TV.",
+    "badge": "J.A.R.V.I.S. ANNOUNCEMENT",
+    "buttonText": "Download Android APK",
+    "buttonLink": "/api/download/app.apk"
+  },
+  "brandingConfig": {
+    "brandName": "Kishan Cinema • Stark Edition",
+    "tagline": "Powered by Arc Reactor • 4K HD Cinema & Multi-Audio Player",
+    "accentColor": "#E50914"
+  },
+  "securityConfig": {
+    "entrancePin": "9956",
+    "pinGateEnabled": false,
+    "loginGateEnabled": false
+  },
+  "categoriesConfig": {
+    "categories": [
+      { "id": "all", "label": "All Catalog", "icon": "Sparkles", "query": "", "isEnabled": true },
+      { "id": "movies", "label": "Trending Movies", "icon": "Film", "query": "movie", "isEnabled": true },
+      { "id": "series", "label": "Web Series", "icon": "Tv", "query": "series", "isEnabled": true },
+      { "id": "bollywood", "label": "Bollywood Hits", "icon": "Flame", "query": "hindi", "isEnabled": true },
+      { "id": "hollywood", "label": "Hollywood Blockbusters", "icon": "Globe", "query": "hollywood", "isEnabled": true },
+      { "id": "action", "label": "Marvel & Action", "icon": "Zap", "query": "action", "isEnabled": true },
+      { "id": "scifi", "label": "Sci-Fi & Stark Tech", "icon": "Compass", "query": "sci-fi", "isEnabled": true }
+    ]
+  },
+  "visibilityConfig": {
+    "showHeroSpotlight": true,
+    "showSearchPills": true,
+    "showImdbBadges": true,
+    "showYearBadges": true,
+    "showQualityBadges": true,
+    "showWishlistHeaderBtn": false,
+    "showFooterText": true,
+    "showOwnerCard": true
+  },
+  "ownerInfo": {
+    "showOwnerCard": true,
+    "ownerName": "Kishan Parihar",
+    "ownerBio": "Official Website Administrator & Movie Curator. Enjoy top-tier buffer-free Iron Man & Marvel streaming.",
+    "telegramLink": "",
+    "whatsappLink": "",
+    "instagramLink": "",
+    "discordLink": "",
+    "youtubeLink": "",
+    "avatarUrl": "",
+    "apkDownloadLabel": "Android App",
+    "showApkDownloadBtn": true,
+    "contactEmail": "kishanparihar626689@gmail.com"
+  },
+  "customTexts": {
+    "heroBadgeText": "STARK INDUSTRIES 4K",
+    "heroWatchBtnText": "Watch with Arc Reactor",
+    "searchPlaceholder": "Search Iron Man, Marvel, Bollywood, Hollywood, Web Series...",
+    "footerCopyright": "Kishan Cinema • Stark Edition • Powered by Arc Reactor",
+    "playerWatermarkText": "STARK VIP • 4K"
+  },
+  "cardConfig": {
+    "cornerRadius": "rounded-2xl",
+    "hoverEffect": "glow",
+    "aspectRatio": "poster",
+    "showPlayOverlay": true
+  },
+  "playerConfig": {
+    "ambientGlow": true,
+    "playerRounded": "rounded-2xl",
+    "glowColor": "cyan",
+    "adShieldLevel": "off",
+    "showShieldBadge": false,
+    "watermarkPosition": "top-right",
+    "enableAdBlock": true,
+    "enablePopupBlock": true,
+    "enableSandbox": true,
+    "enableSiteBlock": true
+  },
+  "floatingActionConfig": {
+    "isEnabled": true,
+    "type": "telegram",
+    "label": "VIP Channel",
+    "url": "https://t.me/kishancinema",
+    "position": "bottom-right"
+  },
+  "headerConfig": {
+    "customLogoUrl": "",
+    "subtitle": "J.A.R.V.I.S. High-Speed 4K Cinema Hub",
+    "headerStyle": "glass"
+  },
+  "footerConfig": {
+    "copyrightNotice": "© 2026 Kishan Cinema Portal • Stark Edition. All Rights Reserved.",
+    "disclaimerNotice": "Disclaimer: Curated high-speed multi-server streaming references for personal entertainment. All Marvel & Iron Man properties belong to their respective creators.",
+    "showTelegramBtn": true,
+    "showInstagramBtn": true,
+    "showEmailBtn": true
+  },
+  "typographyConfig": {
+    "fontFamily": "system"
+  },
+  "updatedAt": "2026-10-30T15:00:00.000Z"
+}

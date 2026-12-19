@@ -1,4 +1,4 @@
-package com.cloudapk.cloudapkbuilder
+package com.cloudapk.spiderstreaming
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -251,7 +251,7 @@ class MainActivity : AppCompatActivity() {
                 addView(iconView)
 
                 val titleView = TextView(context).apply {
-                    text = "Cloud APK Builder"
+                    text = "Kishan Stream Player"
                     textSize = 20f
                     typeface = Typeface.DEFAULT_BOLD
                     setTextColor(fgColor)
@@ -507,7 +507,7 @@ class MainActivity : AppCompatActivity() {
                 result: JsResult?
             ): Boolean {
                 AlertDialog.Builder(this@MainActivity)
-                    .setTitle("Cloud APK Builder")
+                    .setTitle("Kishan Stream Player")
                     .setMessage(message ?: "")
                     .setPositiveButton("OK") { _, _ -> result?.confirm() }
                     .setOnCancelListener { result?.cancel() }
@@ -522,7 +522,7 @@ class MainActivity : AppCompatActivity() {
                 result: JsResult?
             ): Boolean {
                 AlertDialog.Builder(this@MainActivity)
-                    .setTitle("Cloud APK Builder")
+                    .setTitle("Kishan Stream Player")
                     .setMessage(message ?: "")
                     .setPositiveButton("OK") { _, _ -> result?.confirm() }
                     .setNegativeButton("Cancel") { _, _ -> result?.cancel() }
@@ -542,7 +542,7 @@ class MainActivity : AppCompatActivity() {
                     setText(defaultValue ?: "")
                 }
                 AlertDialog.Builder(this@MainActivity)
-                    .setTitle("Cloud APK Builder")
+                    .setTitle("Kishan Stream Player")
                     .setMessage(message ?: "")
                     .setView(input)
                     .setPositiveButton("OK") { _, _ -> result?.confirm(input.text.toString()) }

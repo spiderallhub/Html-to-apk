@@ -1,0 +1,46 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile with role-based access control for admin and regular users",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "user"] },
+        "createdAt": { "type": "string" },
+        "lastLoginAt": { "type": "string" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Global application customization settings managed by administrators",
+      "type": "object",
+      "properties": {
+        "serversConfig": { "type": "object" },
+        "homeCatalog": { "type": "object" },
+        "wallpaperConfig": { "type": "object" },
+        "announcementConfig": { "type": "object" },
+        "brandingConfig": { "type": "object" },
+        "securityConfig": { "type": "object" },
+        "categoriesConfig": { "type": "object" },
+        "visibilityConfig": { "type": "object" },
+        "updatedAt": { "type": "string" },
+        "updatedBy": { "type": "string" }
+      },
+      "required": ["updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Collection of registered user profiles and role assignments"
+    },
+    "/app_settings/{settingId}": {
+      "schema": "AppSettings",
+      "description": "Global customization parameters for the application"
+    }
+  }
+}
