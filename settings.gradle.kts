@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Cloud app"
+rootProject.name = "CloudApkApp"
 include(":app")
