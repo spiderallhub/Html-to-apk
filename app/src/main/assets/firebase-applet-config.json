@@ -1,12 +1,12 @@
 {
-  "projectId": "coral-daylight-55v9p",
-  "appId": "1:389948673425:web:b6756a621ab85115e7de30",
-  "apiKey": "AIzaSyDQN80XNeH64JurwnjiaGhGdhbZe7gBt7o",
-  "authDomain": "coral-daylight-55v9p.firebaseapp.com",
-  "firestoreDatabaseId": "ai-studio-spiderstreaming-7fbb58bb-dac6-436e-8369-7497277acc2e",
-  "storageBucket": "coral-daylight-55v9p.firebasestorage.app",
-  "messagingSenderId": "389948673425",
+  "projectId": "gen-lang-client-0816797441",
+  "appId": "1:1080156892695:web:d17bd44ae2959f85e73652",
+  "apiKey": "AIzaSyAgP5X4LOnVB9iNx0TugfRkL8ZN82sn5Zc",
+  "authDomain": "gen-lang-client-0816797441.firebaseapp.com",
+  "firestoreDatabaseId": "ai-studio-e4355d6c-a948-46cf-89ba-31ab0790e42c",
+  "storageBucket": "gen-lang-client-0816797441.firebasestorage.app",
+  "messagingSenderId": "1080156892695",
   "measurementId": "",
-  "oAuthClientId": "389948673425-rn65ljro6cvtpj1v4g2legsjf8l13e6k.apps.googleusercontent.com",
+  "oAuthClientId": "1080156892695-ddp9s1otu99i3ivb85d4008e313i7sbr.apps.googleusercontent.com",
   "recaptchaSiteKey": ""
 }

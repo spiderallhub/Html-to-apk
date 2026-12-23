@@ -1,46 +1,154 @@
 {
   "entities": {
+    "Category": {
+      "title": "Category",
+      "description": "Ordered directory category controlled from the admin panel.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 50, "pattern": "^[a-z0-9\\-]+$" },
+        "order": { "type": "number" },
+        "visible": { "type": "boolean" },
+        "accent": { "type": "string", "enum": ["violet", "crimson", "indigo", "rose", "cyan", "emerald", "amber"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "slug", "order", "visible", "accent", "createdAt", "updatedAt"]
+    },
+    "Website": {
+      "title": "Website",
+      "description": "A curated website listing displayed inside its category row.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 90, "pattern": "^[a-z0-9\\-]+$" },
+        "url": { "type": "string", "minLength": 8, "maxLength": 500, "pattern": "^https?://.+$" },
+        "category": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 280 },
+        "longDescription": { "type": "string", "maxLength": 1200 },
+        "logoUrl": { "type": "string", "maxLength": 500, "pattern": "^https?://.+$" },
+        "bannerUrl": { "type": "string", "maxLength": 500, "pattern": "^https?://.+$" },
+        "monogram": { "type": "string", "minLength": 1, "maxLength": 3 },
+        "badge": { "type": "string", "maxLength": 16 },
+        "accent": { "type": "string", "enum": ["violet", "crimson", "indigo", "rose", "cyan", "emerald", "amber"] },
+        "coverKey": { "type": "string", "enum": ["none", "nexus", "cinema", "ai", "gaming", "music"] },
+        "tags": { "type": "array" },
+        "rating": { "type": "number" },
+        "views": { "type": "number" },
+        "featured": { "type": "boolean" },
+        "trending": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "title", "slug", "url", "category", "description",
+        "monogram", "accent", "coverKey", "tags", "rating", "views",
+        "featured", "trending", "createdBy", "createdAt", "updatedAt"
+      ]
+    },
     "UserProfile": {
       "title": "UserProfile",
-      "description": "User profile with role-based access control for admin and regular users",
+      "description": "Private user account profile isolated to owner and admin.",
       "type": "object",
       "properties": {
-        "uid": { "type": "string" },
-        "email": { "type": "string" },
-        "displayName": { "type": "string" },
-        "role": { "type": "string", "enum": ["admin", "user"] },
-        "createdAt": { "type": "string" },
-        "lastLoginAt": { "type": "string" }
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 254, "format": "email" },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["user"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
       },
-      "required": ["uid", "email", "role"]
+      "required": ["uid", "displayName", "email", "role", "createdAt", "updatedAt"]
     },
-    "AppSettings": {
-      "title": "AppSettings",
-      "description": "Global application customization settings managed by administrators",
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "A user's saved website reference.",
       "type": "object",
       "properties": {
-        "serversConfig": { "type": "object" },
-        "homeCatalog": { "type": "object" },
-        "wallpaperConfig": { "type": "object" },
-        "announcementConfig": { "type": "object" },
-        "brandingConfig": { "type": "object" },
-        "securityConfig": { "type": "object" },
-        "categoriesConfig": { "type": "object" },
-        "visibilityConfig": { "type": "object" },
-        "updatedAt": { "type": "string" },
-        "updatedBy": { "type": "string" }
+        "siteId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 80 },
+        "url": { "type": "string", "maxLength": 500, "pattern": "^https?://.+$" },
+        "category": { "type": "string", "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 280 },
+        "monogram": { "type": "string", "maxLength": 3 },
+        "accent": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" }
       },
-      "required": ["updatedAt"]
+      "required": ["siteId", "title", "url", "category", "description", "monogram", "accent", "createdAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Server-managed administrator role grant.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "grantedAt"]
+    },
+    "AdminEmail": {
+      "title": "AdminEmail",
+      "description": "Delegated admin Gmail address granted by the owner.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 254, "format": "email" },
+        "addedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "addedBy", "createdAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Global site customization controlled from the admin panel.",
+      "type": "object",
+      "properties": {
+        "siteName": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "footerNote": { "type": "string", "maxLength": 120 },
+        "announcement": { "type": "string", "maxLength": 160 },
+        "accent": { "type": "string", "enum": ["violet", "crimson", "indigo", "rose", "cyan", "emerald", "amber"] },
+        "desktopCols": { "type": "number" },
+        "showBadges": { "type": "boolean" },
+        "showDomains": { "type": "boolean" },
+        "allowGuestRequests": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "siteName", "footerNote", "announcement", "accent",
+        "desktopCols", "showBadges", "showDomains", "allowGuestRequests", "updatedAt"
+      ]
+    },
+    "SiteSubmission": {
+      "title": "SiteSubmission",
+      "description": "A visitor website request submitted without login for admin approval.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "url": { "type": "string", "minLength": 8, "maxLength": 500, "pattern": "^https?://.+$" },
+        "category": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 280 },
+        "logoUrl": { "type": "string", "maxLength": 500, "pattern": "^https?://.+$" },
+        "bannerUrl": { "type": "string", "maxLength": 500, "pattern": "^https?://.+$" },
+        "requesterName": { "type": "string", "maxLength": 60 },
+        "submittedBy": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "url", "category", "description", "submittedBy", "status", "createdAt", "updatedAt"]
     }
   },
   "firestore": {
-    "/users/{userId}": {
-      "schema": "UserProfile",
-      "description": "Collection of registered user profiles and role assignments"
-    },
-    "/app_settings/{settingId}": {
-      "schema": "AppSettings",
-      "description": "Global customization parameters for the application"
-    }
+    "/categories/{categoryId}": { "schema": { "$ref": "#/entities/Category" }, "description": "Ordered custom categories." },
+    "/websites/{siteId}": { "schema": { "$ref": "#/entities/Website" }, "description": "Public directory listings." },
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Private user profiles." },
+    "/users/{userId}/bookmarks/{siteId}": { "schema": { "$ref": "#/entities/Bookmark" }, "description": "User bookmarks." },
+    "/admins/{uid}": { "schema": { "$ref": "#/entities/AdminRole" }, "description": "UID admin grants." },
+    "/adminEmails/{email}": { "schema": { "$ref": "#/entities/AdminEmail" }, "description": "Owner-managed delegated admin Gmail addresses." },
+    "/settings/site": { "schema": { "$ref": "#/entities/SiteSettings" }, "description": "Global site customization settings." },
+    "/submissions/{submissionId}": { "schema": { "$ref": "#/entities/SiteSubmission" }, "description": "Guest and user website requests." }
   }
 }

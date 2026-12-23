@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.cloudapk.spiderstreaming"
+    namespace = "com.studio.spiderallsiteallinonew"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.cloudapk.spiderstreaming"
+        applicationId = "com.studio.spiderallsiteallinonew"
         minSdk = 24
         targetSdk = 35
         versionCode = 1

@@ -1,4 +1,4 @@
-package com.cloudapk.spiderstreaming
+package com.studio.spiderallsiteallinonew
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -206,6 +206,7 @@ class MainActivity : AppCompatActivity() {
 
         webView = WebView(this).apply {
             setBackgroundColor(Color.WHITE)
+            setLayerType(View.LAYER_TYPE_HARDWARE, null)
             layoutParams = ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT
@@ -251,7 +252,7 @@ class MainActivity : AppCompatActivity() {
                 addView(iconView)
 
                 val titleView = TextView(context).apply {
-                    text = "Kishan Stream Player"
+                    text = "SpiderAllSite – All-in-One Website Discovery Dir"
                     textSize = 20f
                     typeface = Typeface.DEFAULT_BOLD
                     setTextColor(fgColor)
@@ -507,7 +508,7 @@ class MainActivity : AppCompatActivity() {
                 result: JsResult?
             ): Boolean {
                 AlertDialog.Builder(this@MainActivity)
-                    .setTitle("Kishan Stream Player")
+                    .setTitle("SpiderAllSite – All-in-One Website Discovery Dir")
                     .setMessage(message ?: "")
                     .setPositiveButton("OK") { _, _ -> result?.confirm() }
                     .setOnCancelListener { result?.cancel() }
@@ -522,7 +523,7 @@ class MainActivity : AppCompatActivity() {
                 result: JsResult?
             ): Boolean {
                 AlertDialog.Builder(this@MainActivity)
-                    .setTitle("Kishan Stream Player")
+                    .setTitle("SpiderAllSite – All-in-One Website Discovery Dir")
                     .setMessage(message ?: "")
                     .setPositiveButton("OK") { _, _ -> result?.confirm() }
                     .setNegativeButton("Cancel") { _, _ -> result?.cancel() }
@@ -542,7 +543,7 @@ class MainActivity : AppCompatActivity() {
                     setText(defaultValue ?: "")
                 }
                 AlertDialog.Builder(this@MainActivity)
-                    .setTitle("Kishan Stream Player")
+                    .setTitle("SpiderAllSite – All-in-One Website Discovery Dir")
                     .setMessage(message ?: "")
                     .setView(input)
                     .setPositiveButton("OK") { _, _ -> result?.confirm(input.text.toString()) }
@@ -610,6 +611,15 @@ class MainActivity : AppCompatActivity() {
                 super.onPageFinished(view, url)
                 swipeRefresh?.isRefreshing = false
                 dismissSplashOverlay()
+            }
+
+            override fun onRenderProcessGone(
+                view: WebView?,
+                detail: android.webkit.RenderProcessGoneDetail?
+            ): Boolean {
+                dismissSplashOverlay()
+                view?.reload()
+                return true
             }
 
             override fun shouldOverrideUrlLoading(
